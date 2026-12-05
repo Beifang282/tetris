@@ -81,3 +81,26 @@ canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#1
  .panel.left .stat{padding:6px 4px}
  .panel.left h3[style]{margin-top:9px!important}
 }
+
+/* Right rail: single upcoming piece, with HOLD directly underneath */
+.panel.left .score-row{margin-bottom:12px}
+.panel.right .next-preview,.panel.right .hold-preview{
+  min-height:0;height:auto;padding:10px 12px;margin:7px 0 12px;
+}
+.panel.right .next-preview canvas{
+  display:block;width:min(100%,220px);height:auto;aspect-ratio:160/104;margin:auto;
+}
+.panel.right .hold-preview canvas{
+  display:block;width:min(100%,220px);height:auto;aspect-ratio:160/90;margin:auto;
+}
+.panel.right .hold-heading{margin-top:10px}
+.panel.right .performance .stat{padding:9px 8px}
+@media(max-width:1050px){
+ .panel.right .next-preview canvas,.panel.right .hold-preview canvas{width:min(100%,190px)}
+}
+@media(max-width:650px){
+ .panel.right .next-preview,.panel.right .hold-preview{padding:5px 4px;margin:5px 0 8px}
+ .panel.right .next-preview canvas{width:100%;max-width:150px}
+ .panel.right .hold-preview canvas{width:100%;max-width:150px}
+ .panel.right .performance .stat{padding:5px 3px}
+}
