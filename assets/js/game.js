@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const W=10,H=20,ctx=document.querySelector('#board').getContext('2d'),holdCtx=document.querySelector('#hold').getContext('2d'),nextCtx=document.querySelector('#next').getContext('2d');
-const colors=['','#4287ff','#c77bff','#ff9b43','#ffe45b','#65f58c','#ff5d91','#ff5d5d'];
-const blockAssetColors={I:'blue',J:'purple',L:'orange',O:'yellow',S:'green',T:'pink',Z:'red'};
+const colors=['','#00d9ef','#2868e8','#f28c28','#f5d52e','#42c96b','#9855d6','#e84141'];
+const blockAssetColors={I:null,J:'blue',L:'orange',O:'yellow',S:'green',T:'purple',Z:'red'};
 const blockImages={};
-for(const [type,color] of Object.entries(blockAssetColors)){const img=new Image();img.src='./block/Blocks/block_1_'+color+'.png';blockImages[type]=img;}
+for(const [type,color] of Object.entries(blockAssetColors)){if(!color)continue;const img=new Image();img.src='./block/Blocks/block_1_'+color+'.png';blockImages[type]=img;}
 function blockImage(type){const img=blockImages[type];return img&&img.complete&&img.naturalWidth?img:null;}
 const shapes={I:[[0,1],[1,1],[2,1],[3,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]],O:[[1,0],[2,0],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],T:[[1,0],[0,1],[1,1],[2,1]],Z:[[0,0],[1,0],[1,1],[2,1]]};const types=Object.keys(shapes);
 let board,bag=[],queue=[],active,held=null,holdUsed=false,score=0,lines=0,level=1,combo=0,bestCombo=0,b2b=0,attack=0,clears=0,elapsed=0,dropAcc=0,last=0,raf=0,paused=false,playing=false,gameover=false,sound=true,music=false,audio=null,musicTimer=0,musicStep=0,keys={},repeatAcc=0,particles=[],flash=0;
