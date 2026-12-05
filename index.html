@@ -3,68 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>俄罗斯方块 AI</title>
+<title>Tetris AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0a0a12;color:#ddd;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
 #wrap{display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center}
 #menu{text-align:center;z-index:20}
-#menu h1{font-size:26px;margin-bottom:20px;color:#6cf}
-.menu-btn{display:block;width:190px;margin:10px auto;padding:13px;background:#1c1c30;border:1px solid #3a3a55;border-radius:12px;color:#ddd;font-size:16px;font-weight:bold}
+#menu h1{font-size:26px;margin-bottom:18px;color:#6cf;letter-spacing:1px}
+.menu-btn{display:block;width:180px;margin:9px auto;padding:12px;background:#1c1c30;border:1px solid #3a3a55;border-radius:11px;color:#ddd;font-size:15px;font-weight:bold}
 .menu-btn:active{background:#2e2e50}
-#diff{margin:14px 0;font-size:13px;color:#aaa}
-#diff span{display:inline-block;padding:6px 12px;margin:0 3px;background:#1c1c30;border-radius:8px;border:1px solid #333}
+#diff{margin:12px 0;font-size:13px;color:#aaa}
+#diff span{display:inline-block;padding:5px 11px;margin:0 3px;background:#1c1c30;border-radius:7px;border:1px solid #333}
 #diff span.on{background:#2a4a6a;border-color:#4af;color:#fff}
+
 #gameArea{display:none;position:relative;transform-origin:center center}
-#info{display:flex;gap:10px;justify-content:center;font-size:11px;padding:3px 0;flex-wrap:wrap}
-#info b{color:#6cf}
+#info{display:flex;gap:8px;justify-content:center;font-size:12px;padding:3px 0;flex-wrap:wrap;align-items:center}
+#info .item{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.04);padding:2px 6px;border-radius:6px}
+#info b{color:#6cf;font-weight:bold}
+
 .boards{display:flex;gap:4px;align-items:flex-start;justify-content:center}
 .board-box{text-align:center}
-.board-box .lab{font-size:10px;color:#888;margin-bottom:1px}
+.board-box .lab{font-size:10px;color:#666;margin-bottom:1px}
 canvas{background:#080810;border-radius:3px;display:block}
-.side{display:flex;flex-direction:column;gap:3px;margin-top:10px}
-.mini{background:#141420;border:1px solid #2a2a40;border-radius:6px;width:50px;padding:2px;text-align:center}
-.mini .t{font-size:9px;color:#777}
-#ctrl{display:none;justify-content:space-between;width:100%;max-width:400px;padding:6px 8px 10px;gap:8px}
+.side{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.mini{background:#141420;border:1px solid #2a2a40;border-radius:6px;width:48px;padding:2px;text-align:center}
+.mini .t{font-size:9px;color:#666}
+
+#ctrl{display:none;justify-content:space-between;width:100%;max-width:380px;padding:6px 8px 12px;gap:8px}
 .pad{display:flex;flex-direction:column;gap:5px}
 .row{display:flex;gap:5px;justify-content:center}
-.btn{width:52px;height:44px;background:#1c1c30;border:1px solid #3a3a55;border-radius:10px;color:#ddd;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.btn{
+  width:50px;height:44px;background:#1c1c30;border:1px solid #3a3a55;
+  border-radius:10px;color:#eee;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+}
 .btn:active{background:#2e2e50}
-.btn-wide{width:109px}
+.btn-wide{width:105px;font-size:16px}
 .btn-hold{background:#2a1a38;border-color:#5a3a70}
 .btn-hard{background:#3a1a1a;border-color:#6a3a3a}
 .btn-rot{background:#1a2a3a;border-color:#3a5a70}
-#pauseBtn{position:absolute;top:2px;right:2px;width:34px;height:34px;background:rgba(30,30,50,0.9);border:1px solid #555;border-radius:8px;color:#fff;font-size:16px;display:none;align-items:center;justify-content:center;z-index:30}
+
+#pauseBtn{
+  position:absolute;top:2px;right:2px;width:32px;height:32px;
+  background:rgba(30,30,50,0.9);border:1px solid #555;border-radius:8px;
+  color:#fff;font-size:15px;display:none;align-items:center;justify-content:center;z-index:30;
+}
+
 @media (orientation:landscape){
   #ctrl{flex-direction:column;max-width:110px}
   .pad{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .btn{width:48px;height:40px}
-  .btn-wide{width:101px}
+  .btn{width:46px;height:40px}
+  .btn-wide{width:97px}
 }
 </style>
 </head>
 <body>
 <div id="wrap">
+  <!-- 主菜单 -->
   <div id="menu">
-    <h1>俄罗斯方块 AI</h1>
+    <h1>TETRIS AI</h1>
     <div id="diff">
-      AI难度：
-      <span data-d="0" class="on">低</span>
-      <span data-d="1">中</span>
-      <span data-d="2">高</span>
+      AI:
+      <span data-d="0" class="on">Easy</span>
+      <span data-d="1">Normal</span>
+      <span data-d="2">Hard</span>
     </div>
-    <div class="menu-btn" id="startBtn">开始游戏</div>
-    <div class="menu-btn" id="exitBtn">退出</div>
+    <div class="menu-btn" id="startBtn">▶ START</div>
+    <div class="menu-btn" id="exitBtn">✕ EXIT</div>
   </div>
 
+  <!-- 游戏区域 -->
   <div id="gameArea">
     <div id="info">
-      <div>分 <b id="score">0</b></div>
-      <div>级 <b id="level">1</b></div>
-      <div>连 <b id="combo">0</b></div>
-      <div>B2B <b id="b2b">-</b></div>
-      <div>垃圾 <b id="garb">0</b></div>
-      <div>AI <b id="ailine">0</b></div>
+      <div class="item">🏆 <b id="score">0</b></div>
+      <div class="item">Lv <b id="level">1</b></div>
+      <div class="item">🔥 <b id="combo">0</b></div>
+      <div class="item">B2B <b id="b2b">-</b></div>
+      <div class="item">🗑️ <b id="garb">0</b></div>
+      <div class="item">AI <b id="ailine">0</b></div>
     </div>
     <div class="boards">
       <div class="board-box">
@@ -72,8 +88,8 @@ canvas{background:#080810;border-radius:3px;display:block}
         <canvas id="game" width="180" height="360"></canvas>
       </div>
       <div class="side">
-        <div class="mini"><div class="t">HOLD</div><canvas id="hold" width="46" height="46"></canvas></div>
-        <div class="mini"><div class="t">NEXT</div><canvas id="next" width="46" height="46"></canvas></div>
+        <div class="mini"><div class="t">HOLD</div><canvas id="hold" width="44" height="44"></canvas></div>
+        <div class="mini"><div class="t">NEXT</div><canvas id="next" width="44" height="44"></canvas></div>
       </div>
       <div class="board-box">
         <div class="lab">AI</div>
@@ -83,20 +99,21 @@ canvas{background:#080810;border-radius:3px;display:block}
     <div id="pauseBtn">⏸</div>
   </div>
 
+  <!-- 触屏控制（仅触屏设备显示） -->
   <div id="ctrl">
     <div class="pad">
       <div class="row">
         <div class="btn" id="left">←</div>
         <div class="btn" id="right">→</div>
       </div>
-      <div class="row"><div class="btn btn-wide" id="soft">↓ 软降</div></div>
+      <div class="row"><div class="btn btn-wide" id="soft">↓</div></div>
     </div>
     <div class="pad">
       <div class="row">
         <div class="btn btn-rot" id="rot">↻</div>
         <div class="btn btn-hold" id="holdbtn">H</div>
       </div>
-      <div class="row"><div class="btn btn-hard btn-wide" id="hard">⬇ 硬降</div></div>
+      <div class="row"><div class="btn btn-hard btn-wide" id="hard">⏬</div></div>
     </div>
   </div>
 </div>
@@ -109,6 +126,9 @@ const nC=document.getElementById('next'),nX=nC.getContext('2d');
 const hC=document.getElementById('hold'),hX=hC.getContext('2d');
 const COLOR=[null,'#00e8f0','#2060ff','#ff9020','#f0e020','#20e040','#c040ff','#ff3050','#6a6a8a'];
 const SHAPE=[[],[[0,0],[0,-1],[0,1],[0,2]],[[0,0],[-1,0],[1,0],[1,-1]],[[0,0],[-1,0],[1,0],[-1,-1]],[[0,0],[0,-1],[1,0],[1,-1]],[[0,0],[-1,0],[0,-1],[1,-1]],[[0,0],[-1,0],[1,0],[0,-1]],[[0,0],[1,0],[0,-1],[-1,-1]]];
+
+// 检测是否为触屏设备
+const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
 let board,aiB,piece,nextP,holdP,aiP,aiNext;
 let canHold,score,level,lines,combo,b2b,garb,aiAtk;
@@ -136,13 +156,27 @@ function drawBoard(ctx,b,p){
     for(const[dx,dy]of p.s)drawBlock(ctx,p.x+dx,p.y+dy,p.t);
   }
 }
-function drawMini(ctx,p){ctx.fillStyle='#080810';ctx.fillRect(0,0,46,46);if(!p)return;const s=8;for(const[dx,dy]of p.s){ctx.fillStyle=COLOR[p.t];ctx.fillRect(14+dx*s,14+dy*s,s-1,s-1)}}
-function ui(){document.getElementById('score').textContent=score;document.getElementById('level').textContent=level;document.getElementById('combo').textContent=combo>1?combo:0;document.getElementById('b2b').textContent=b2b>0?'x'+b2b:'-';document.getElementById('garb').textContent=garb;document.getElementById('ailine').textContent=aiAtk}
+function drawMini(ctx,p){ctx.fillStyle='#080810';ctx.fillRect(0,0,44,44);if(!p)return;const s=7.5;for(const[dx,dy]of p.s){ctx.fillStyle=COLOR[p.t];ctx.fillRect(13+dx*s,13+dy*s,s-1,s-1)}}
+function ui(){
+  document.getElementById('score').textContent=score;
+  document.getElementById('level').textContent=level;
+  document.getElementById('combo').textContent=combo>1?combo:0;
+  document.getElementById('b2b').textContent=b2b>0?'x'+b2b:'-';
+  document.getElementById('garb').textContent=garb;
+  document.getElementById('ailine').textContent=aiAtk;
+}
 
 function lock(){
   put(piece,board);const cl=clear(board);let atk=0;
-  if(cl>0){combo++;if(cl===4){atk=4;b2b++}else if(cl===3)atk=2;else if(cl===2)atk=1;if(b2b>1&&cl===4)atk=Math.floor(atk*1.5);if(combo>1)atk+=Math.floor(combo/2);if(garb>0){const c=Math.min(garb,atk);garb-=c;atk-=c}if(atk>0){addG(aiB,atk);aiAtk+=atk}score+=(cl===4?800:cl*200)*level;lines+=cl;level=Math.floor(lines/10)+1;dropInt=Math.max(80,480-(level-1)*28)}
-  else{combo=0;if(cl!==4)b2b=0}
+  if(cl>0){
+    combo++;
+    if(cl===4){atk=4;b2b++}else if(cl===3)atk=2;else if(cl===2)atk=1;
+    if(b2b>1&&cl===4)atk=Math.floor(atk*1.5);
+    if(combo>1)atk+=Math.floor(combo/2);
+    if(garb>0){const c=Math.min(garb,atk);garb-=c;atk-=c}
+    if(atk>0){addG(aiB,atk);aiAtk+=atk}
+    score+=(cl===4?800:cl*200)*level;lines+=cl;level=Math.floor(lines/10)+1;dropInt=Math.max(80,480-(level-1)*28);
+  }else{combo=0;if(cl!==4)b2b=0}
   if(garb>0){addG(board,garb);garb=0}
   piece=nextP;nextP=newP();canHold=true;drawMini(nX,nextP);
   if(hit(piece,board))over=true;ui();
@@ -182,7 +216,7 @@ function loop(t){
     aiCnt+=dt;if(aiCnt>dropInt*aiSpeed[aiLevel]){aiMove();aiCnt=0}
   }
   drawBoard(gX,board,piece);drawBoard(aX,aiB,aiP);
-  if(over){gX.fillStyle='rgba(0,0,0,0.75)';gX.fillRect(0,0,180,360);gX.fillStyle='#fff';gX.font='bold 16px sans-serif';gX.textAlign='center';gX.fillText('游戏结束',90,170);gX.font='12px sans-serif';gX.fillText('点击暂停返回',90,195)}
+  if(over){gX.fillStyle='rgba(0,0,0,0.75)';gX.fillRect(0,0,180,360);gX.fillStyle='#fff';gX.font='bold 16px sans-serif';gX.textAlign='center';gX.fillText('GAME OVER',90,170);gX.font='12px sans-serif';gX.fillText('Tap ⏸ to menu',90,195)}
   requestAnimationFrame(loop);
 }
 
@@ -194,8 +228,9 @@ function startGame(){
   drawMini(nX,nextP);drawMini(hX,null);ui();
   document.getElementById('menu').style.display='none';
   document.getElementById('gameArea').style.display='block';
-  document.getElementById('ctrl').style.display='flex';
   document.getElementById('pauseBtn').style.display='flex';
+  // 只在触屏设备显示控制按钮
+  document.getElementById('ctrl').style.display = isTouch ? 'flex' : 'none';
   resize();
   requestAnimationFrame(loop);
 }
@@ -211,22 +246,23 @@ function resize(){
   const ga=document.getElementById('gameArea');
   if(ga.style.display==='none')return;
   const isLand=innerWidth>innerHeight;
-  // 竖屏时更严格控制宽度，防止左右被裁
-  const maxW=isLand ? innerWidth*0.6 : innerWidth*0.98;
-  const maxH=isLand ? innerHeight*0.88 : innerHeight*0.56;
-  const scale=Math.min(maxW/300, maxH/420, 1.25);
+  const maxW=isLand?innerWidth*0.6:innerWidth*0.98;
+  const maxH=isLand?innerHeight*0.88:innerHeight*0.56;
+  const scale=Math.min(maxW/300,maxH/420,1.25);
   ga.style.transform=`scale(${scale})`;
 }
 window.addEventListener('resize',resize);
 window.addEventListener('orientationchange',()=>setTimeout(resize,120));
 
+// 菜单
 document.querySelectorAll('#diff span').forEach(el=>{
   el.onclick=()=>{document.querySelectorAll('#diff span').forEach(s=>s.classList.remove('on'));el.classList.add('on');aiLevel=+el.dataset.d}
 });
 document.getElementById('startBtn').onclick=startGame;
-document.getElementById('exitBtn').onclick=()=>{if(confirm('确定退出吗？'))window.close()||history.back()};
+document.getElementById('exitBtn').onclick=()=>{if(confirm('Exit?'))window.close()||history.back()};
 document.getElementById('pauseBtn').onclick=backToMenu;
 
+// 触屏按钮
 function btn(id,fn){const el=document.getElementById(id);el.ontouchstart=e=>{e.preventDefault();if(running)fn()};el.onmousedown=()=>{if(running)fn()}}
 btn('left',()=>{piece.x--;if(hit(piece,board))piece.x++});
 btn('right',()=>{piece.x++;if(hit(piece,board))piece.x--});
@@ -235,6 +271,19 @@ btn('soft',()=>{piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0});
 btn('hard',hard);
 btn('holdbtn',doHold);
 
+// 键盘（电脑端）
+document.addEventListener('keydown',e=>{
+  if(!running||over)return;
+  if(e.code==='ArrowLeft'){piece.x--;if(hit(piece,board))piece.x++}
+  if(e.code==='ArrowRight'){piece.x++;if(hit(piece,board))piece.x--}
+  if(e.code==='ArrowDown'){piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0}
+  if(e.code==='ArrowUp')spin(piece,board);
+  if(e.code==='Space'){e.preventDefault();hard()}
+  if(e.code==='KeyC'||e.code==='ShiftLeft')doHold();
+  if(e.code==='KeyP'||e.code==='Escape')backToMenu();
+});
+
+// 滑动操作
 let sx,sy;
 document.getElementById('gameArea').ontouchstart=e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}};
 document.getElementById('gameArea').ontouchend=e=>{
