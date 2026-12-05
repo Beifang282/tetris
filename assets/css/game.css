@@ -104,3 +104,65 @@ canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#1
  .panel.right .hold-preview canvas{width:100%;max-width:150px}
  .panel.right .performance .stat{padding:5px 3px}
 }
+
+
+/* Puyo-inspired compact side HUD: centered field, paired NEXT/HOLD cards */
+@media(min-width:1051px){
+  .layout{grid-template-columns:minmax(220px,.78fr) minmax(390px,1.18fr) minmax(270px,.9fr);gap:16px;align-items:start}
+  .left{margin-top:0}
+  .right{margin-top:0}
+  .panel.left,.panel.right{max-height:none}
+}
+.panel.right .piece-previews{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:4px 0 14px;
+}
+.panel.right .piece-card{
+  min-width:0;
+  padding:8px 7px 9px;
+  border-radius:16px;
+  background:linear-gradient(155deg,#ffffff,#e8f6ff);
+  border:1px solid #b6e1f5;
+  box-shadow:inset 0 1px #fff,0 3px 8px #246c9c17;
+}
+.panel.right .piece-card h4{
+  margin:0 0 5px;
+  text-align:center;
+  color:#317caf;
+  font-size:12px;
+  font-weight:1000;
+  letter-spacing:.04em;
+}
+.panel.right .piece-card .preview{
+  height:92px;
+  min-height:92px;
+  margin:0;
+  padding:4px;
+  border-radius:12px;
+  border-width:2px;
+}
+.panel.right .piece-card canvas{
+  display:block;
+  width:100%;
+  max-width:160px;
+  height:auto;
+  max-height:82px;
+  margin:auto;
+}
+.panel.right .performance{margin-top:4px}
+.panel.right .performance .stat{padding:8px 7px}
+@media(max-width:1050px){
+  .panel.right .piece-card .preview{height:78px;min-height:78px}
+  .panel.right .piece-card canvas{max-height:68px}
+}
+@media(max-width:650px){
+  .panel.right .piece-previews{gap:5px;margin:3px 0 8px}
+  .panel.right .piece-card{padding:5px 3px 6px;border-radius:11px}
+  .panel.right .piece-card h4{font-size:10px;margin-bottom:4px}
+  .panel.right .piece-card .preview{height:62px;min-height:62px;padding:2px;border-radius:8px}
+  .panel.right .piece-card canvas{max-height:56px;width:100%}
+  .panel.right .performance .stat{padding:5px 3px}
+  .panel.left,.panel.right{max-height:none}
+}
