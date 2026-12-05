@@ -385,3 +385,14 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 @supports(padding:max(0px)){
   body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
 }
+
+/* Performance profile for touch devices: avoid expensive backdrop filtering */
+@media(pointer:coarse){
+  .panel,.center,.board-wrap,.board-head,.overlay,.dialog,.preview,.piece-card{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .board-wrap{box-shadow:0 5px 14px #0b355b44,inset 0 1px 0 #ffffff20}
+  .panel{box-shadow:0 6px 16px #145b9422,inset 0 1px #ffffffcc}
+  .center{box-shadow:0 8px 20px #155b8b18,inset 0 1px #ffffff88}
+}
