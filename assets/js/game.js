@@ -5,11 +5,12 @@ const blockAssetColors={I:'cyan',J:'blue',L:'orange',O:'yellow',S:'green',T:'pur
 const blockImages={};
 for(const [type,color] of Object.entries(blockAssetColors)){const img=new Image();img.src='./assets/images/blocks/jelly_'+color+'.svg';blockImages[type]=img;}
 function blockImage(type){const img=blockImages[type];return img&&img.complete&&img.naturalWidth?img:null;}
-const Renderer=window.NARenderer.create({boardCanvas:document.querySelector('#board'),holdCanvas:document.querySelector('#hold'),nextCanvas:document.querySelector('#next'),getState:()=>({board,active,playing,particles,flash,queue,held,setFlash:v=>{flash=v}}),shapes,colors,types,blockImage,cells:p=>cells(p),collide:(p,dx,dy)=>collide(p,dx,dy)});
-const UI=window.NAUI.create({onStart:start,onResume:resume,getResult:()=>({score,lines})});
+
 const shapes={I:[[0,1],[1,1],[2,1],[3,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]],O:[[1,0],[2,0],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],T:[[1,0],[0,1],[1,1],[2,1]],Z:[[0,0],[1,0],[1,1],[2,1]]};const types=Object.keys(shapes);
 let board,bag=[],queue=[],active,held=null,holdUsed=false,score=0,lines=0,level=1,combo=0,bestCombo=0,b2b=0,attack=0,clears=0,elapsed=0,dropAcc=0,last=0,raf=0,paused=false,playing=false,gameover=false,sound=true,music=false,audio=null,musicTimer=0,musicStep=0,keys={},repeatAcc=0,particles=[],flash=0,uiAcc=0,renderAcc=0,timeShown=-1;
 const clone=p=>({type:p.type,x:p.x,y:p.y,rot:p.rot,cells:p.cells.map(c=>c.slice())});
+const Renderer=window.NARenderer.create({boardCanvas:document.querySelector('#board'),holdCanvas:document.querySelector('#hold'),nextCanvas:document.querySelector('#next'),getState:()=>({board,active,playing,particles,flash,queue,held,setFlash:v=>{flash=v}}),shapes,colors,types,blockImage,cells:p=>cells(p),collide:(p,dx,dy)=>collide(p,dx,dy)});
+const UI=window.NAUI.create({onStart:start,onResume:resume,getResult:()=>({score,lines})});
 function shuffleBag(){let a=types.slice();for(let i=a.length-1;i;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}bag.push(...a)}
 function take(){if(!bag.length)shuffleBag();return bag.shift()}
 function makePiece(type=take()){return{type,x:3,y:-1,rot:0,cells:shapes[type].map(c=>c.slice())}}
