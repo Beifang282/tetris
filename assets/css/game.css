@@ -290,3 +290,14 @@ canvas#board{
     box-shadow:0 8px 20px #0b355b55,inset 0 1px 0 #ffffff20,inset 0 0 20px #071f3d66;
   }
 }
+
+
+/* Let the sky-glass stage subtly show through the board itself */
+canvas#board{
+  background:linear-gradient(145deg,#102f55a8,#173f68b8);
+  backdrop-filter:blur(7px) saturate(1.18);
+}
+.board-wrap{
+  background:linear-gradient(145deg,#163d64a8,#1d5078b8);
+  backdrop-filter:blur(18px) saturate(1.2);
+}
