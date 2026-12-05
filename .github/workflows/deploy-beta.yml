@@ -1,4 +1,4 @@
-name: Deploy beta preview to GitHub Pages
+name: Deploy main site plus beta preview to GitHub Pages
 
 on:
   push:
@@ -22,14 +22,32 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout beta branch
+      - name: Checkout main site
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+
+      - name: Checkout beta branch into preview directory
+        uses: actions/checkout@v4
+        with:
+          ref: beta
+          path: beta-src
+
+      - name: Assemble main site and beta preview
+        run: |
+          mkdir -p site/beta
+          rsync -a --exclude='.git' --exclude='.github' main-src/ site/
+          rsync -a --exclude='.git' --exclude='.github' beta-src/ site/beta/
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
