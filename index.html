@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Tetris AI</title>
+<title>Neon Tetris AI</title>
+<link rel="stylesheet" href="sucai/css/neon-tetris.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0a0a12;color:#ddd;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
@@ -55,6 +56,23 @@ canvas{background:#080810;border-radius:3px;display:block}
   .btn{width:46px;height:40px}
   .btn-wide{width:97px}
 }
+/* Neon asset-kit integration */
+body{background:#080B18 url("sucai/assets/effects/neon-background.svg") center/cover fixed;color:#EAF7FF}
+#menu{padding:24px 30px;border:1px solid rgba(0,245,255,.55);border-radius:18px;background:url("sucai/assets/ui/panel.svg") center/100% 100%,linear-gradient(145deg,#121f39,#070c1b);box-shadow:0 0 24px #00f5ff18}
+#menu h1{font-family:Orbitron,'Arial Black',sans-serif;color:#00F5FF;text-shadow:0 0 8px #00f5ff,0 0 20px #00f5ff55;letter-spacing:.14em}
+.menu-btn{background:rgba(0,229,255,.12) url("sucai/assets/ui/button-primary.svg") center/100% 100%;border:1px solid #00F5FF;border-radius:11px;color:#efffff;box-shadow:0 0 9px #00f5ff40;font-family:Orbitron,'Arial Black',sans-serif;cursor:pointer}
+#exitBtn{background:rgba(168,85,247,.12) url("sucai/assets/ui/button-secondary.svg") center/100% 100%;border-color:#A855F7}
+.menu-btn:active{background-color:#2e2e50;transform:translateY(1px)}
+#diff span{background:#10182b;border:1px solid #29415e;color:#8CA4C5}
+#diff span.on{background:#10384a;border-color:#00F5FF;color:#EAF7FF;box-shadow:0 0 10px #00f5ff55}
+#info .item,.mini{background:rgba(16,24,43,.88);border:1px solid rgba(0,245,255,.22);box-shadow:inset 0 0 12px #00f5ff08}
+#info b{color:#00F5FF}
+canvas{background:#080B18;border:1px solid rgba(0,245,255,.22);box-shadow:0 0 8px #00f5ff18}
+.btn{background:rgba(0,229,255,.12) url("sucai/assets/ui/button-primary.svg") center/100% 100%;border-color:#00F5FF;color:#EAF7FF}
+.btn-hold{background:rgba(168,85,247,.12) url("sucai/assets/ui/button-secondary.svg") center/100% 100%;border-color:#A855F7}
+.btn-hard{border-color:#ff38b8;box-shadow:0 0 9px #ff38b822}
+#pauseBtn{background:#10182b url("sucai/assets/ui/icon-pause.svg") center/22px 22px no-repeat;border-color:#00F5FF;font-size:0;box-shadow:0 0 12px #00f5ff33}
+#pauseBtn:active{background-color:#18354a}
 </style>
 </head>
 <body>
@@ -75,11 +93,11 @@ canvas{background:#080810;border-radius:3px;display:block}
   <!-- 游戏区域 -->
   <div id="gameArea">
     <div id="info">
-      <div class="item">🏆 <b id="score">0</b></div>
+      <div class="item"><img src="sucai/assets/ui/icon-refresh.svg" width="15" height="15" alt="Score"> <b id="score">0</b></div>
       <div class="item">Lv <b id="level">1</b></div>
-      <div class="item">🔥 <b id="combo">0</b></div>
+      <div class="item"><img src="sucai/assets/ui/icon-play.svg" width="15" height="15" alt="Combo"> <b id="combo">0</b></div>
       <div class="item">B2B <b id="b2b">-</b></div>
-      <div class="item">🗑️ <b id="garb">0</b></div>
+      <div class="item"><img src="sucai/assets/ui/icon-refresh.svg" width="15" height="15" alt="Garbage"> <b id="garb">0</b></div>
       <div class="item">AI <b id="ailine">0</b></div>
     </div>
     <div class="boards">
