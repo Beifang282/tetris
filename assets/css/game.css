@@ -267,3 +267,26 @@ canvas#board{border-radius:20px}
   .panel.right .piece-card .preview{border-radius:10px}
   .dialog{border-radius:24px}
 }
+
+
+/* Deep translucent frosted playfield: coordinated with the sky-blue glass UI */
+.board-wrap{
+  background:linear-gradient(145deg,#102f55dc,#173f68e8 55%,#102f55e8);
+  border-color:#b9e7f7cc;
+  box-shadow:0 12px 28px #0b355b55,inset 0 1px 0 #ffffff24,inset 0 0 28px #071f3d66;
+  backdrop-filter:blur(18px) saturate(1.18);
+}
+canvas#board{
+  background:linear-gradient(145deg,#102e50ee,#153d66f2);
+}
+.board-head{
+  background:linear-gradient(105deg,#246b9dcc,#347faecc);
+  border-color:#d4f2ffcc;
+  backdrop-filter:blur(14px) saturate(1.2);
+}
+@media(max-width:650px){
+  .board-wrap{
+    background:linear-gradient(145deg,#102f55e8,#173f68f0);
+    box-shadow:0 8px 20px #0b355b55,inset 0 1px 0 #ffffff20,inset 0 0 20px #071f3d66;
+  }
+}
