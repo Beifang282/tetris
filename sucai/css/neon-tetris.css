@@ -1,0 +1,31 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+:root{
+ --bg:#080B18; --panel:#10182B; --cyan:#00F5FF; --purple:#A855F7;
+ --pink:#FF38B8; --text:#EAF7FF; --muted:#8CA4C5;
+ --font-display:'Orbitron', 'Arial Black', sans-serif;
+ --font-ui:'Rajdhani', 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui)}
+.neon-panel{background:linear-gradient(145deg,rgba(18,31,57,.96),rgba(7,12,27,.96));
+ border:1px solid rgba(0,245,255,.65);border-radius:16px;
+ box-shadow:0 0 10px rgba(0,245,255,.12),inset 0 0 18px rgba(0,245,255,.035)}
+.neon-title{font:700 1rem var(--font-display);letter-spacing:.12em;color:var(--cyan);
+ text-shadow:0 0 7px rgba(0,245,255,.8),0 0 18px rgba(0,245,255,.35)}
+.neon-button{font:700 1rem var(--font-display);letter-spacing:.08em;color:#EFFFFF;
+ background:rgba(0,229,255,.12);border:1px solid var(--cyan);border-radius:11px;
+ padding:.8rem 1.2rem;cursor:pointer;box-shadow:0 0 9px rgba(0,245,255,.25);
+ transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.neon-button:hover,.neon-button:focus-visible{background:rgba(0,229,255,.22);
+ box-shadow:0 0 8px var(--cyan),0 0 24px rgba(0,245,255,.35);outline:none}
+.neon-button:active{transform:translateY(1px) scale(.99)}
+.neon-button--purple{border-color:var(--purple);background:rgba(168,85,247,.13)}
+.neon-cell{border:1px solid currentColor;border-radius:4px;background:color-mix(in srgb,currentColor 18%,transparent);
+ box-shadow:0 0 5px currentColor,0 0 13px color-mix(in srgb,currentColor 55%,transparent),inset 0 0 6px color-mix(in srgb,currentColor 35%,transparent)}
+.neon-cell--ghost{background:transparent;border-style:dashed;opacity:.45;box-shadow:0 0 7px currentColor}
+.neon-glow{filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor)}
+@media (prefers-reduced-motion:no-preference){
+ .pulse{animation:neon-pulse 2.4s ease-in-out infinite alternate}
+}
+@keyframes neon-pulse{from{filter:drop-shadow(0 0 3px currentColor)}to{filter:drop-shadow(0 0 9px currentColor) drop-shadow(0 0 17px currentColor)}}

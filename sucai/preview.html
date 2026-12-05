@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON TETRIS · Asset Preview</title><link rel="stylesheet" href="css/neon-tetris.css">
+<style>
+body{min-height:100vh;background:#080b18 url('assets/effects/neon-background.svg') center/cover fixed}
+.wrap{max-width:1040px;margin:auto;padding:28px 18px 60px}
+header{text-align:center;margin:10px 0 28px}h1{font:800 clamp(1.5rem,5vw,3rem) var(--font-display);letter-spacing:.14em;color:#00f5ff;text-shadow:0 0 12px #00f5ff,0 0 28px #a855f7}
+.sub{color:#8ca4c5;letter-spacing:.2em}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:18px}
+.board{padding:18px}.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:460px;margin:auto;aspect-ratio:10/18}
+.cell{border:1px solid #1d3558;border-radius:4px;background:#0a1122}
+.cell.on{background:rgba(0,245,255,.22);border-color:#00f5ff;box-shadow:0 0 6px #00f5ff, inset 0 0 7px #00f5ff}
+.side{display:grid;gap:14px}.panel{padding:16px}.label{font:600 .8rem var(--font-display);letter-spacing:.12em;color:#8ca4c5}.value{font:700 1.5rem var(--font-display);color:#fff;margin-top:7px;text-shadow:0 0 12px #00f5ff}
+.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.blocks img{width:100%;background:#0b1223;border-radius:9px;border:1px solid #203653}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.actions button{flex:1;min-width:120px}
+.note{color:#91a5c4;font-size:.9rem;line-height:1.6;margin-top:22px}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.grid{max-width:340px}}
+</style></head><body><main class="wrap">
+<header><h1>NEON TETRIS</h1><div class="sub">ARCADE ASSET KIT · WEB PREVIEW</div></header>
+<div class="layout"><section class="neon-panel board"><div class="grid" id="grid"></div>
+<div class="actions"><button class="neon-button" id="play">▶ START</button><button class="neon-button neon-button--purple" id="pause">Ⅱ PAUSE</button></div></section>
+<aside class="side">
+<div class="neon-panel panel"><div class="label">SCORE</div><div class="value">012840</div></div>
+<div class="neon-panel panel"><div class="label">LEVEL</div><div class="value">08</div></div>
+<div class="neon-panel panel"><div class="label">NEXT / TETROMINOES</div><div class="blocks">
+<img src="assets/blocks/i.svg" alt="I"><img src="assets/blocks/o.svg" alt="O"><img src="assets/blocks/t.svg" alt="T">
+<img src="assets/blocks/s.svg" alt="S"><img src="assets/blocks/z.svg" alt="Z"><img src="assets/blocks/j.svg" alt="J"><img src="assets/blocks/l.svg" alt="L"></div></div>
+<div class="neon-panel panel"><div class="label">AUDIO PREVIEW</div><div class="actions"><button class="neon-button" data-sound="move">MOVE</button><button class="neon-button" data-sound="clear">CLEAR</button><button class="neon-button" data-sound="level">LEVEL UP</button></div></div>
+</aside></div>
+<p class="note">素材预览页仅用于展示 UI 与素材。正式游戏请自行接入棋盘逻辑、碰撞检测、计分与键盘/触屏控制。音频播放需要用户点击触发，符合浏览器自动播放限制。</p>
+</main>
+<script type="module">
+import {playNeonTone} from './js/neon-audio.js';
+const grid=document.querySelector('#grid');
+const pattern=['0000110000','0001111000','0000110000','0000000000','0011001100','0011001100','0000000000','0000100000','0001110000','0000100000','0000000000','0110000000','0111000000','0001000000','0000000000','0000011100','0000001100','0000000100'];
+pattern.forEach(row=>[...row].forEach(v=>{const d=document.createElement('div');d.className='cell'+(v==='1'?' on':'');grid.append(d)}));
+document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',()=>playNeonTone(b.dataset.sound)));
+document.querySelector('#play').addEventListener('click',()=>playNeonTone('select'));
+document.querySelector('#pause').addEventListener('click',()=>playNeonTone('move'));
+</script></body></html>

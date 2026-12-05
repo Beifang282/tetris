@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 88" role="img" aria-label="O tetromino">
+    <defs><filter id="g" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g filter="url(#g)">
+        <rect x="40" y="8" width="29" height="29" rx="5"
+          fill="#FFE66D" fill-opacity=".16" stroke="#FFE66D" stroke-width="2"/>
+        <path d="M 45 12 H 62" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 44 16 V 29" stroke="#FFE66D" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+        <rect x="72" y="8" width="29" height="29" rx="5"
+          fill="#FFE66D" fill-opacity=".16" stroke="#FFE66D" stroke-width="2"/>
+        <path d="M 77 12 H 94" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 76 16 V 29" stroke="#FFE66D" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+        <rect x="40" y="40" width="29" height="29" rx="5"
+          fill="#FFE66D" fill-opacity=".16" stroke="#FFE66D" stroke-width="2"/>
+        <path d="M 45 44 H 62" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 44 48 V 61" stroke="#FFE66D" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+        <rect x="72" y="40" width="29" height="29" rx="5"
+          fill="#FFE66D" fill-opacity=".16" stroke="#FFE66D" stroke-width="2"/>
+        <path d="M 77 44 H 94" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 76 48 V 61" stroke="#FFE66D" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g></svg>
