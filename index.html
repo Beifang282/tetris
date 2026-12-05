@@ -1,316 +1,66 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Neon Tetris AI</title>
-<link rel="stylesheet" href="sucai/css/neon-tetris.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEON ARENA — Block Battle</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#0a0a12;color:#ddd;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
-#wrap{display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center}
-#menu{text-align:center;z-index:20}
-#menu h1{font-size:26px;margin-bottom:18px;color:#6cf;letter-spacing:1px}
-.menu-btn{display:block;width:180px;margin:9px auto;padding:12px;background:#1c1c30;border:1px solid #3a3a55;border-radius:11px;color:#ddd;font-size:15px;font-weight:bold}
-.menu-btn:active{background:#2e2e50}
-#diff{margin:12px 0;font-size:13px;color:#aaa}
-#diff span{display:inline-block;padding:5px 11px;margin:0 3px;background:#1c1c30;border-radius:7px;border:1px solid #333}
-#diff span.on{background:#2a4a6a;border-color:#4af;color:#fff}
-
-#gameArea{display:none;position:relative;transform-origin:center center}
-#info{display:flex;gap:8px;justify-content:center;font-size:12px;padding:3px 0;flex-wrap:wrap;align-items:center}
-#info .item{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.04);padding:2px 6px;border-radius:6px}
-#info b{color:#6cf;font-weight:bold}
-
-.boards{display:flex;gap:4px;align-items:flex-start;justify-content:center}
-.board-box{text-align:center}
-.board-box .lab{font-size:10px;color:#666;margin-bottom:1px}
-canvas{background:#080810;border-radius:3px;display:block}
-.side{display:flex;flex-direction:column;gap:3px;margin-top:8px}
-.mini{background:#141420;border:1px solid #2a2a40;border-radius:6px;width:48px;padding:2px;text-align:center}
-.mini .t{font-size:9px;color:#666}
-
-#ctrl{display:none;justify-content:space-between;width:100%;max-width:380px;padding:6px 8px 12px;gap:8px}
-.pad{display:flex;flex-direction:column;gap:5px}
-.row{display:flex;gap:5px;justify-content:center}
-.btn{
-  width:50px;height:44px;background:#1c1c30;border:1px solid #3a3a55;
-  border-radius:10px;color:#eee;font-size:18px;
-  display:flex;align-items:center;justify-content:center;
-}
-.btn:active{background:#2e2e50}
-.btn-wide{width:105px;font-size:16px}
-.btn-hold{background:#2a1a38;border-color:#5a3a70}
-.btn-hard{background:#3a1a1a;border-color:#6a3a3a}
-.btn-rot{background:#1a2a3a;border-color:#3a5a70}
-
-#pauseBtn{
-  position:absolute;top:2px;right:2px;width:32px;height:32px;
-  background:rgba(30,30,50,0.9);border:1px solid #555;border-radius:8px;
-  color:#fff;font-size:15px;display:none;align-items:center;justify-content:center;z-index:30;
-}
-
-@media (orientation:landscape){
-  #ctrl{flex-direction:column;max-width:110px}
-  .pad{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .btn{width:46px;height:40px}
-  .btn-wide{width:97px}
-}
-/* Neon asset-kit integration */
-body{background:#080B18 url("sucai/assets/effects/neon-background.svg") center/cover fixed;color:#EAF7FF}
-#menu{padding:24px 30px;border:1px solid rgba(0,245,255,.55);border-radius:18px;background:url("sucai/assets/ui/panel.svg") center/100% 100%,linear-gradient(145deg,#121f39,#070c1b);box-shadow:0 0 24px #00f5ff18}
-#menu h1{font-family:Orbitron,'Arial Black',sans-serif;color:#00F5FF;text-shadow:0 0 8px #00f5ff,0 0 20px #00f5ff55;letter-spacing:.14em}
-.menu-btn{background:rgba(0,229,255,.12) url("sucai/assets/ui/button-primary.svg") center/100% 100%;border:1px solid #00F5FF;border-radius:11px;color:#efffff;box-shadow:0 0 9px #00f5ff40;font-family:Orbitron,'Arial Black',sans-serif;cursor:pointer}
-#exitBtn{background:rgba(168,85,247,.12) url("sucai/assets/ui/button-secondary.svg") center/100% 100%;border-color:#A855F7}
-.menu-btn:active{background-color:#2e2e50;transform:translateY(1px)}
-#diff span{background:#10182b;border:1px solid #29415e;color:#8CA4C5}
-#diff span.on{background:#10384a;border-color:#00F5FF;color:#EAF7FF;box-shadow:0 0 10px #00f5ff55}
-#info .item,.mini{background:rgba(16,24,43,.88);border:1px solid rgba(0,245,255,.22);box-shadow:inset 0 0 12px #00f5ff08}
-#info b{color:#00F5FF}
-canvas{background:#080B18;border:1px solid rgba(0,245,255,.22);box-shadow:0 0 8px #00f5ff18}
-.btn{background:rgba(0,229,255,.12) url("sucai/assets/ui/button-primary.svg") center/100% 100%;border-color:#00F5FF;color:#EAF7FF}
-.btn-hold{background:rgba(168,85,247,.12) url("sucai/assets/ui/button-secondary.svg") center/100% 100%;border-color:#A855F7}
-.btn-hard{border-color:#ff38b8;box-shadow:0 0 9px #ff38b822}
-#pauseBtn{background:#10182b url("sucai/assets/ui/icon-pause.svg") center/22px 22px no-repeat;border-color:#00F5FF;font-size:0;box-shadow:0 0 12px #00f5ff33}
-#pauseBtn:active{background-color:#18354a}
-</style>
-</head>
-<body>
-<div id="wrap">
-  <!-- 主菜单 -->
-  <div id="menu">
-    <h1>TETRIS AI</h1>
-    <div id="diff">
-      AI:
-      <span data-d="0" class="on">Easy</span>
-      <span data-d="1">Normal</span>
-      <span data-d="2">Hard</span>
-    </div>
-    <div class="menu-btn" id="startBtn">▶ START</div>
-    <div class="menu-btn" id="exitBtn">✕ EXIT</div>
-  </div>
-
-  <!-- 游戏区域 -->
-  <div id="gameArea">
-    <div id="info">
-      <div class="item"><img src="sucai/assets/ui/icon-refresh.svg" width="15" height="15" alt="Score"> <b id="score">0</b></div>
-      <div class="item">Lv <b id="level">1</b></div>
-      <div class="item"><img src="sucai/assets/ui/icon-play.svg" width="15" height="15" alt="Combo"> <b id="combo">0</b></div>
-      <div class="item">B2B <b id="b2b">-</b></div>
-      <div class="item"><img src="sucai/assets/ui/icon-refresh.svg" width="15" height="15" alt="Garbage"> <b id="garb">0</b></div>
-      <div class="item">AI <b id="ailine">0</b></div>
-    </div>
-    <div class="boards">
-      <div class="board-box">
-        <div class="lab">YOU</div>
-        <canvas id="game" width="180" height="360"></canvas>
-      </div>
-      <div class="side">
-        <div class="mini"><div class="t">HOLD</div><canvas id="hold" width="44" height="44"></canvas></div>
-        <div class="mini"><div class="t">NEXT</div><canvas id="next" width="44" height="44"></canvas></div>
-      </div>
-      <div class="board-box">
-        <div class="lab">AI</div>
-        <canvas id="ai" width="180" height="360"></canvas>
-      </div>
-    </div>
-    <div id="pauseBtn">⏸</div>
-  </div>
-
-  <!-- 触屏控制（仅触屏设备显示） -->
-  <div id="ctrl">
-    <div class="pad">
-      <div class="row">
-        <div class="btn" id="left">←</div>
-        <div class="btn" id="right">→</div>
-      </div>
-      <div class="row"><div class="btn btn-wide" id="soft">↓</div></div>
-    </div>
-    <div class="pad">
-      <div class="row">
-        <div class="btn btn-rot" id="rot">↻</div>
-        <div class="btn btn-hold" id="holdbtn">H</div>
-      </div>
-      <div class="row"><div class="btn btn-hard btn-wide" id="hard">⏬</div></div>
-    </div>
-  </div>
-</div>
-
+:root{--cyan:#53f7ff;--pink:#ff4bd8;--violet:#9b7bff;--bg:#070913;--panel:#111629;--line:#26334d;--text:#eaf5ff;--muted:#8192ad}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0,#15213c 0,#070913 55%);color:var(--text);font:14px/1.4 system-ui,Segoe UI,sans-serif}
+body{min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:18px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #344461;background:#182139;border-radius:10px;padding:10px 14px;transition:.15s}button:hover{border-color:var(--cyan);filter:brightness(1.15)}button:active{transform:translateY(1px)}button.primary{background:linear-gradient(110deg,#0d6978,#34276d);border-color:#56efff;box-shadow:0 0 24px #35eaff22;font-weight:800;letter-spacing:.08em}
+.app{width:min(100%,1000px)}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}.brand{font-weight:900;letter-spacing:.22em;font-size:clamp(17px,3vw,25px);text-shadow:0 0 16px #55efff66}.brand span{color:var(--cyan)}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.2em}
+.layout{display:grid;grid-template-columns:minmax(145px,1fr) minmax(250px,320px) minmax(145px,1fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(160deg,#151c30eF,#0b1020f5);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 50px #0005}.panel h3{margin:0 0 12px;font-size:11px;letter-spacing:.18em;color:#9fb3d2}.stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff0a;color:var(--muted)}.stat strong{color:#fff;font-variant-numeric:tabular-nums;font-size:17px}.stat strong.cyan{color:var(--cyan)}.preview{display:flex;align-items:center;justify-content:center;min-height:84px;background:#070b16;border:1px solid #202b43;border-radius:10px;margin-bottom:12px}
+.center{position:relative}.board-wrap{position:relative;width:100%;max-width:320px;margin:auto;border:1px solid #3b5574;border-radius:12px;overflow:hidden;box-shadow:0 0 35px #00eaff18,0 20px 55px #0008;background:#070b16}canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#080c17}
+.board-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;color:var(--muted);font-size:11px;letter-spacing:.1em}.live{color:#76ffbd}.live:before{content:'';display:inline-block;width:6px;height:6px;background:#76ffbd;border-radius:50%;margin-right:6px;box-shadow:0 0 8px #76ffbd}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#050815d9;backdrop-filter:blur(8px);z-index:4;padding:20px}.dialog{width:100%;max-width:330px;text-align:center;background:linear-gradient(150deg,#17243d,#0b1020);border:1px solid #4c6a8b;border-radius:18px;padding:25px;box-shadow:0 0 50px #00eaff1c}.dialog h1{font-size:clamp(25px,6vw,42px);line-height:1;margin:0 0 10px;letter-spacing:.12em}.dialog h1 em{font-style:normal;color:var(--cyan)}.dialog p{color:#9aacc8;margin:12px 0 20px}.dialog button{width:100%;margin:5px 0}.key{display:inline-block;border:1px solid #3b4a65;border-radius:5px;padding:2px 6px;color:#d7e8ff;background:#111a2c;font-size:11px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.controls button{padding:12px 2px;font-weight:800}.controls .drop{border-color:#a34883;background:#32172d}.controls .hold{border-color:#6655a5;background:#211b3c}.notice{position:absolute;top:18%;left:0;right:0;text-align:center;font-weight:1000;font-size:clamp(20px,5vw,36px);color:#fff;text-shadow:0 0 15px var(--cyan);pointer-events:none;opacity:0;z-index:2}.notice.pop{animation:pop .85s ease-out}@keyframes pop{0%{opacity:0;transform:scale(.65)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:scale(1.4)}}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#71829e;font-size:11px;margin-top:14px}.mobile-only{display:none}
+@media(max-width:720px){body{padding:10px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px}.center{grid-column:2;grid-row:1/3}.left{grid-column:1;grid-row:1}.right{grid-column:1;grid-row:2}.panel{padding:10px;border-radius:12px}.stat{padding:5px 0}.stat strong{font-size:14px}.board-wrap{max-width:min(100%,300px)}.mobile-only{display:block}.controls{grid-template-columns:repeat(3,1fr)}header{margin-bottom:9px}.eyebrow{display:none}}
+@media(max-width:390px){.layout{grid-template-columns: minmax(0,1fr) minmax(0,1.2fr)}.panel{padding:8px}.stat{font-size:11px}.stat strong{font-size:13px}}
+</style></head><body><main class="app">
+<header><div><div class="eyebrow">ARCADE SYSTEM / 001</div><div class="brand"><span>NEON</span> ARENA</div></div><div><button id="soundBtn" aria-label="切换音效">♫ SOUND ON</button> <button id="pauseBtn">Ⅱ</button></div></header>
+<div class="layout">
+<aside class="panel left"><h3>SESSION DATA</h3><div class="stat">SCORE <strong class="cyan" id="score">000000</strong></div><div class="stat">LEVEL <strong id="level">01</strong></div><div class="stat">LINES <strong id="lines">00</strong></div><div class="stat">COMBO <strong id="combo">—</strong></div><div class="stat">B2B <strong id="b2b">—</strong></div><div class="stat">APM <strong id="apm">0</strong></div><h3 style="margin-top:18px">HOLD / C</h3><div class="preview"><canvas id="hold" width="120" height="80"></canvas></div><div class="eyebrow">SPACE HARD DROP · C HOLD</div></aside>
+<section class="center"><div class="board-top"><span class="live">PLAYER FIELD</span><span id="status">READY</span></div><div class="board-wrap"><canvas id="board" width="300" height="600"></canvas><div class="notice" id="notice"></div><div class="overlay" id="overlay"><div class="dialog"><div class="eyebrow">CLASSIC / BATTLE TRAINING</div><h1><em>NEON</em><br>ARENA</h1><p>Stack smart. Clear lines. Build your combo.</p><button class="primary" id="start">▶ START RUN</button><div class="eyebrow">← → MOVE · ↑ ROTATE · ↓ SOFT DROP</div></div></div></div><div class="controls mobile-only"><button data-act="left">◀</button><button data-act="rotate">↻ ROTATE</button><button data-act="right">▶</button><button data-act="down">▼</button><button class="hold" data-act="hold">HOLD</button><button class="drop" data-act="hard">⤓ DROP</button></div></section>
+<aside class="panel right"><h3>NEXT QUEUE</h3><div class="preview"><canvas id="next" width="120" height="260"></canvas></div><h3>PERFORMANCE</h3><div class="stat">CLEARS <strong id="clears">0</strong></div><div class="stat">ATTACK <strong id="attack">0</strong></div><div class="stat">BEST COMBO <strong id="best">0</strong></div><div class="stat">TIME <strong id="time">00:00</strong></div><h3 style="margin-top:18px">SYSTEM</h3><button id="restart" style="width:100%">↻ RESTART</button><button id="musicBtn" style="width:100%;margin-top:7px">♫ MUSIC: OFF</button></aside>
+</div><div class="footer"><span>NEON ARENA · ORIGINAL WEB TETRIS EXPERIENCE</span><span>Keyboard + touch ready · 7-BAG randomizer</span></div></main>
 <script>
-const COLS=10,ROWS=20,BS=18;
-const gC=document.getElementById('game'),gX=gC.getContext('2d');
-const aC=document.getElementById('ai'),aX=aC.getContext('2d');
-const nC=document.getElementById('next'),nX=nC.getContext('2d');
-const hC=document.getElementById('hold'),hX=hC.getContext('2d');
-const COLOR=[null,'#00e8f0','#2060ff','#ff9020','#f0e020','#20e040','#c040ff','#ff3050','#6a6a8a'];
-const SHAPE=[[],[[0,0],[0,-1],[0,1],[0,2]],[[0,0],[-1,0],[1,0],[1,-1]],[[0,0],[-1,0],[1,0],[-1,-1]],[[0,0],[0,-1],[1,0],[1,-1]],[[0,0],[-1,0],[0,-1],[1,-1]],[[0,0],[-1,0],[1,0],[0,-1]],[[0,0],[1,0],[0,-1],[-1,-1]]];
-
-// 检测是否为触屏设备
-const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-
-let board,aiB,piece,nextP,holdP,aiP,aiNext;
-let canHold,score,level,lines,combo,b2b,garb,aiAtk;
-let dropInt,dropCnt,aiCnt,last,over,running=false;
-let aiLevel=0;
-const aiSpeed=[1.8,1.3,0.9];
-
-function newB(){return Array.from({length:ROWS},()=>Array(COLS).fill(0))}
-function newP(t){t=t||Math.floor(Math.random()*7)+1;return{t,x:4,y:1,s:SHAPE[t].map(p=>[...p])}}
-function hit(p,b){for(const[dx,dy]of p.s){const x=p.x+dx,y=p.y+dy;if(x<0||x>=COLS||y>=ROWS||(y>=0&&b[y][x]))return true}return false}
-function spin(p,b){if(p.t===4)return;const o=p.s.map(v=>[...v]);p.s=p.s.map(([x,y])=>[-y,x]);if(hit(p,b)){let ok=false;for(const[kx,ky]of[[-1,0],[1,0],[-2,0],[2,0],[0,-1]]){p.x+=kx;p.y+=ky;if(!hit(p,b)){ok=true;break}p.x-=kx;p.y-=ky}if(!ok)p.s=o}}
-function put(p,b){for(const[dx,dy]of p.s){const x=p.x+dx,y=p.y+dy;if(y>=0)b[y][x]=p.t}}
-function clear(b){let n=0;for(let y=ROWS-1;y>=0;y--)if(b[y].every(v=>v)){b.splice(y,1);b.unshift(Array(COLS).fill(0));n++;y++}return n}
-function addG(b,n){for(let i=0;i<n;i++){const h=Math.floor(Math.random()*COLS),r=Array(COLS).fill(8);r[h]=0;b.shift();b.push(r)}}
-function drawBlock(ctx,x,y,c){ctx.fillStyle=COLOR[c];ctx.fillRect(x*BS+1,y*BS+1,BS-2,BS-2);ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.strokeRect(x*BS+1.5,y*BS+1.5,BS-3,BS-3)}
-function drawBoard(ctx,b,p){
-  ctx.fillStyle='#080810';ctx.fillRect(0,0,180,360);
-  ctx.strokeStyle='rgba(255,255,255,0.04)';
-  for(let i=0;i<=COLS;i++){ctx.beginPath();ctx.moveTo(i*BS,0);ctx.lineTo(i*BS,360);ctx.stroke()}
-  for(let i=0;i<=ROWS;i++){ctx.beginPath();ctx.moveTo(0,i*BS);ctx.lineTo(180,i*BS);ctx.stroke()}
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(b[y][x])drawBlock(ctx,x,y,b[y][x]);
-  if(p){
-    let gy=p.y;while(!hit({...p,y:gy+1},b))gy++;
-    ctx.globalAlpha=0.22;for(const[dx,dy]of p.s)drawBlock(ctx,p.x+dx,gy+dy,p.t);ctx.globalAlpha=1;
-    for(const[dx,dy]of p.s)drawBlock(ctx,p.x+dx,p.y+dy,p.t);
-  }
-}
-function drawMini(ctx,p){ctx.fillStyle='#080810';ctx.fillRect(0,0,44,44);if(!p)return;const s=7.5;for(const[dx,dy]of p.s){ctx.fillStyle=COLOR[p.t];ctx.fillRect(13+dx*s,13+dy*s,s-1,s-1)}}
-function ui(){
-  document.getElementById('score').textContent=score;
-  document.getElementById('level').textContent=level;
-  document.getElementById('combo').textContent=combo>1?combo:0;
-  document.getElementById('b2b').textContent=b2b>0?'x'+b2b:'-';
-  document.getElementById('garb').textContent=garb;
-  document.getElementById('ailine').textContent=aiAtk;
-}
-
-function lock(){
-  put(piece,board);const cl=clear(board);let atk=0;
-  if(cl>0){
-    combo++;
-    if(cl===4){atk=4;b2b++}else if(cl===3)atk=2;else if(cl===2)atk=1;
-    if(b2b>1&&cl===4)atk=Math.floor(atk*1.5);
-    if(combo>1)atk+=Math.floor(combo/2);
-    if(garb>0){const c=Math.min(garb,atk);garb-=c;atk-=c}
-    if(atk>0){addG(aiB,atk);aiAtk+=atk}
-    score+=(cl===4?800:cl*200)*level;lines+=cl;level=Math.floor(lines/10)+1;dropInt=Math.max(80,480-(level-1)*28);
-  }else{combo=0;if(cl!==4)b2b=0}
-  if(garb>0){addG(board,garb);garb=0}
-  piece=nextP;nextP=newP();canHold=true;drawMini(nX,nextP);
-  if(hit(piece,board))over=true;ui();
-}
-function hard(){while(!hit(piece,board))piece.y++;piece.y--;lock()}
-function doHold(){if(!canHold||over||!running)return;canHold=false;if(!holdP){holdP=newP(piece.t);piece=nextP;nextP=newP();drawMini(nX,nextP)}else{const t=holdP.t;holdP=newP(piece.t);piece=newP(t);piece.x=4;piece.y=1}drawMini(hX,holdP)}
-
-function aiMove(){
-  if(over||!running||!aiP)return;
-  let best={sc:-9e9,x:4,r:0};const orig=aiP.s.map(v=>[...v]);
-  const range=aiLevel===0?1:aiLevel===1?2:3;
-  for(let r=0;r<4;r++)for(let x=-range;x<COLS+range;x++){
-    const t={t:aiP.t,x,y:1,s:aiP.s.map(v=>[...v])};
-    for(let i=0;i<r;i++)t.s=t.s.map(([a,b])=>[-b,a]);
-    if(hit(t,aiB))continue;
-    while(!hit(t,aiB))t.y++;t.y--;
-    const tmp=aiB.map(r=>[...r]);put(t,tmp);
-    let holes=0,mh=0,cl=0;
-    for(let c=0;c<COLS;c++){let blk=false;for(let r=0;r<ROWS;r++){if(tmp[r][c]){blk=true;mh=Math.max(mh,ROWS-r)}else if(blk)holes++}}
-    for(let r=0;r<ROWS;r++)if(tmp[r].every(v=>v))cl++;
-    const sc=cl*180-holes*(30-aiLevel*5)-mh*(5-aiLevel);
-    if(sc>best.sc)best={sc,x,r};
-  }
-  aiP.s=orig;
-  for(let i=0;i<best.r;i++)spin(aiP,aiB);aiP.x=best.x;
-  while(!hit(aiP,aiB))aiP.y++;aiP.y--;
-  put(aiP,aiB);const cl=clear(aiB);
-  if(cl>0){const atk=cl>=4?4:cl>=3?2:cl>=2?1:0;if(atk)garb+=atk}
-  aiP=aiNext;aiNext=newP();if(hit(aiP,aiB))over=true;
-}
-
-function loop(t){
-  if(!running)return;
-  const dt=t-last;last=t;
-  if(!over){
-    dropCnt+=dt;if(dropCnt>dropInt){piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0}
-    aiCnt+=dt;if(aiCnt>dropInt*aiSpeed[aiLevel]){aiMove();aiCnt=0}
-  }
-  drawBoard(gX,board,piece);drawBoard(aX,aiB,aiP);
-  if(over){gX.fillStyle='rgba(0,0,0,0.75)';gX.fillRect(0,0,180,360);gX.fillStyle='#fff';gX.font='bold 16px sans-serif';gX.textAlign='center';gX.fillText('GAME OVER',90,170);gX.font='12px sans-serif';gX.fillText('Tap ⏸ to menu',90,195)}
-  requestAnimationFrame(loop);
-}
-
-function startGame(){
-  board=newB();aiB=newB();
-  piece=newP();nextP=newP();holdP=null;aiP=newP();aiNext=newP();
-  canHold=true;score=0;level=1;lines=0;combo=0;b2b=0;garb=0;aiAtk=0;
-  dropInt=480;dropCnt=0;aiCnt=0;over=false;running=true;last=performance.now();
-  drawMini(nX,nextP);drawMini(hX,null);ui();
-  document.getElementById('menu').style.display='none';
-  document.getElementById('gameArea').style.display='block';
-  document.getElementById('pauseBtn').style.display='flex';
-  // 只在触屏设备显示控制按钮
-  document.getElementById('ctrl').style.display = isTouch ? 'flex' : 'none';
-  resize();
-  requestAnimationFrame(loop);
-}
-function backToMenu(){
-  running=false;
-  document.getElementById('menu').style.display='block';
-  document.getElementById('gameArea').style.display='none';
-  document.getElementById('ctrl').style.display='none';
-  document.getElementById('pauseBtn').style.display='none';
-}
-
-function resize(){
-  const ga=document.getElementById('gameArea');
-  if(ga.style.display==='none')return;
-  const isLand=innerWidth>innerHeight;
-  const maxW=isLand?innerWidth*0.6:innerWidth*0.98;
-  const maxH=isLand?innerHeight*0.88:innerHeight*0.56;
-  const scale=Math.min(maxW/300,maxH/420,1.25);
-  ga.style.transform=`scale(${scale})`;
-}
-window.addEventListener('resize',resize);
-window.addEventListener('orientationchange',()=>setTimeout(resize,120));
-
-// 菜单
-document.querySelectorAll('#diff span').forEach(el=>{
-  el.onclick=()=>{document.querySelectorAll('#diff span').forEach(s=>s.classList.remove('on'));el.classList.add('on');aiLevel=+el.dataset.d}
-});
-document.getElementById('startBtn').onclick=startGame;
-document.getElementById('exitBtn').onclick=()=>{if(confirm('Exit?'))window.close()||history.back()};
-document.getElementById('pauseBtn').onclick=backToMenu;
-
-// 触屏按钮
-function btn(id,fn){const el=document.getElementById(id);el.ontouchstart=e=>{e.preventDefault();if(running)fn()};el.onmousedown=()=>{if(running)fn()}}
-btn('left',()=>{piece.x--;if(hit(piece,board))piece.x++});
-btn('right',()=>{piece.x++;if(hit(piece,board))piece.x--});
-btn('rot',()=>spin(piece,board));
-btn('soft',()=>{piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0});
-btn('hard',hard);
-btn('holdbtn',doHold);
-
-// 键盘（电脑端）
-document.addEventListener('keydown',e=>{
-  if(!running||over)return;
-  if(e.code==='ArrowLeft'){piece.x--;if(hit(piece,board))piece.x++}
-  if(e.code==='ArrowRight'){piece.x++;if(hit(piece,board))piece.x--}
-  if(e.code==='ArrowDown'){piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0}
-  if(e.code==='ArrowUp')spin(piece,board);
-  if(e.code==='Space'){e.preventDefault();hard()}
-  if(e.code==='KeyC'||e.code==='ShiftLeft')doHold();
-  if(e.code==='KeyP'||e.code==='Escape')backToMenu();
-});
-
-// 滑动操作
-let sx,sy;
-document.getElementById('gameArea').ontouchstart=e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}};
-document.getElementById('gameArea').ontouchend=e=>{
-  if(!running||over)return;
-  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)<20&&Math.abs(dy)<20)spin(piece,board);
-  else if(Math.abs(dx)>Math.abs(dy)){if(dx>28){piece.x++;if(hit(piece,board))piece.x--}else if(dx<-28){piece.x--;if(hit(piece,board))piece.x++}}
-  else{if(dy>36){piece.y++;if(hit(piece,board)){piece.y--;lock()}dropCnt=0}else if(dy<-36)hard()}
-};
-</script>
-</body>
-</html>
+(()=>{'use strict';
+const W=10,H=20,ctx=document.querySelector('#board').getContext('2d'),holdCtx=document.querySelector('#hold').getContext('2d'),nextCtx=document.querySelector('#next').getContext('2d');
+const colors=['','#46f0ff','#4287ff','#ff9b43','#ffe45b','#65f58c','#c77bff','#ff5d91'];
+const shapes={I:[[0,1],[1,1],[2,1],[3,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]],O:[[1,0],[2,0],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],T:[[1,0],[0,1],[1,1],[2,1]],Z:[[0,0],[1,0],[1,1],[2,1]]};const types=Object.keys(shapes);
+let board,bag=[],queue=[],active,held=null,holdUsed=false,score=0,lines=0,level=1,combo=0,bestCombo=0,b2b=0,attack=0,clears=0,started=0,elapsed=0,dropAcc=0,last=0,raf=0,paused=false,playing=false,gameover=false,sound=true,music=false,audio=null,soft=false,keys={},repeatAcc=0,particles=[],flash=0;
+const clone=p=>({type:p.type,x:p.x,y:p.y,rot:p.rot,cells:p.cells.map(c=>c.slice())});
+function shuffleBag(){let a=types.slice();for(let i=a.length-1;i;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}bag.push(...a)}
+function take(){if(!bag.length)shuffleBag();return bag.shift()}
+function makePiece(type=take()){return{type,x:3,y:-1,rot:0,cells:shapes[type].map(c=>c.slice())}}
+function fillQueue(){while(queue.length<5)queue.push(makePiece())}
+function spawn(){fillQueue();active=queue.shift();queue.push(makePiece());holdUsed=false;if(collide(active,0,0)){finish()}drawMini(holdCtx,held);drawQueue()}
+function cells(p,rot=p.rot){let a=p.cells.map(c=>c.slice());for(let r=0;r<rot%4;r++)a=a.map(([x,y])=>[3-y,x]);let minX=Math.min(...a.map(c=>c[0])),minY=Math.min(...a.map(c=>c[1]));return a.map(([x,y])=>[x-minX,y-minY])}
+function collide(p,dx,dy,rot=p.rot){for(const[x,y]of cells(p,rot)){let px=p.x+x+dx,py=p.y+y+dy;if(px<0||px>=W||py>=H)return true;if(py>=0&&board[py][px])return true}return false}
+function rotate(dir=1){if(!playing||paused)return;let nr=(active.rot+dir+4)%4;let kicks=[[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1],[-1,-1],[1,-1]];for(let[dx,dy]of kicks)if(!collide(active,dx,dy,nr)){active.x+=dx;active.y+=dy;active.rot=nr;beep(420,.035,'square');return}}
+function move(dx){if(!playing||paused)return;if(!collide(active,dx,0)){active.x+=dx;beep(210,.018,'triangle')}}
+function down(){if(!playing||paused)return;if(!collide(active,0,1)){active.y++;score++;}else lock()}
+function hardDrop(){if(!playing||paused)return;let n=0;while(!collide(active,0,1)){active.y++;n++}score+=n*2;burst(150,Math.min(550,active.y*25));beep(100,.09,'sawtooth');lock()}
+function hold(){if(!playing||paused||holdUsed)return;holdUsed=true;let old=active.type;if(held){active=makePiece(held.type);held={type:old,cells:shapes[old].map(c=>c.slice())}}else{held={type:old,cells:shapes[old].map(c=>c.slice())};spawn()}drawMini(holdCtx,held);beep(360,.06,'sine')}
+function lock(){for(let[x,y]of cells(active)){let px=active.x+x,py=active.y+y;if(py<0){finish();return}board[py][px]=active.type}burst(130,active.y*30);let n=0;for(let y=H-1;y>=0;y--)if(board[y].every(Boolean)){board.splice(y,1);board.unshift(Array(W).fill(0));n++;y++}
+if(n){lines+=n;clears++;combo++;bestCombo=Math.max(combo,bestCombo);let base=[0,100,300,500,800][n]||1000;let bonus=combo>1?(combo-1)*50:0;let bbonus=b2b&&n===4?base*.5:0;score+=(base+bonus+bbonus)*level;level=1+Math.floor(lines/10);let atk=[0,0,1,2,4][n]||5;atk+=combo>=3?Math.floor(combo/2):0;if(n===4){b2b++;atk+=b2b>=2?1:0;showNotice('TETRIS!');burst(420,300);beep(760,.22,'sawtooth')}else{b2b=0;showNotice(combo>1?'COMBO ×'+combo:n+' LINE'+(n>1?'S':''));beep(520+n*100,.12,'triangle')}attack+=atk;flash=1;particles.push(...Array.from({length:32},()=>({x:Math.random()*300,y:Math.random()*600,vx:(Math.random()-.5)*5,vy:-Math.random()*5-1,life:35,color:colors[1+n%7]})))}else combo=0;spawn();updateUI()}
+function burst(y,x){for(let i=0;i<14;i++)particles.push({x:x+Math.random()*70,y:y+Math.random()*20,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,life:22,color:colors[active?.type||1]})}
+function showNotice(s){let e=document.querySelector('#notice');e.textContent=s;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function finish(){playing=false;gameover=true;document.querySelector('#status').textContent='KO';let o=document.querySelector('#overlay');o.style.display='flex';o.querySelector('.eyebrow').textContent='RUN COMPLETE';o.querySelector('h1').innerHTML='GAME<br><em>OVER</em>';o.querySelector('p').textContent='Score '+score.toLocaleString()+' · '+lines+' lines';o.querySelector('#start')?.remove();let b=document.createElement('button');b.className='primary';b.textContent='↻ PLAY AGAIN';b.onclick=start;o.querySelector('.dialog').appendChild(b);beep(90,.4,'sawtooth')}
+function start(){board=Array.from({length:H},()=>Array(W).fill(0));bag=[];queue=[];held=null;score=lines=combo=bestCombo=b2b=attack=clears=0;level=1;particles=[];gameover=false;paused=false;playing=true;elapsed=0;started=performance.now();dropAcc=0;fillQueue();spawn();document.querySelector('#overlay').style.display='none';document.querySelector('#status').textContent='IN PLAY';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);updateUI();beep(660,.08,'sine')}
+function pause(){if(!playing)return;paused=!paused;document.querySelector('#status').textContent=paused?'PAUSED':'IN PLAY';if(paused){let o=document.querySelector('#overlay');o.style.display='flex';o.querySelector('.eyebrow').textContent='SESSION PAUSED';o.querySelector('h1').innerHTML='TAKE<br><em>BREATH</em>';o.querySelector('p').textContent='Game state is safely paused.';let b=o.querySelector('#start');b.textContent='RESUME';b.onclick=()=>{paused=false;o.style.display='none';last=performance.now();document.querySelector('#status').textContent='IN PLAY'};}else document.querySelector('#overlay').style.display='none'}
+function drawCell(c,x,y,size,ghost=false){let col=colors[c];if(ghost){ctx.globalAlpha=.19;ctx.fillStyle=col;ctx.fillRect(x*size+2,y*size+2,size-4,size-4);ctx.strokeStyle=col;ctx.strokeRect(x*size+2.5,y*size+2.5,size-5,size-5);ctx.globalAlpha=1;return}let px=x*size,py=y*size;ctx.fillStyle=col;ctx.fillRect(px+1,py+1,size-2,size-2);ctx.fillStyle='#ffffff55';ctx.fillRect(px+2,py+2,size-4,Math.max(2,size*.13));ctx.fillStyle='#0005';ctx.fillRect(px+2,py+size*.78,size-4,size*.13);ctx.shadowColor=col;ctx.shadowBlur=7;ctx.strokeStyle='#ffffff55';ctx.strokeRect(px+1.5,py+1.5,size-3,size-3);ctx.shadowBlur=0}
+function render(){let s=30;ctx.clearRect(0,0,300,600);ctx.fillStyle='#080c17';ctx.fillRect(0,0,300,600);ctx.strokeStyle='#ffffff08';ctx.lineWidth=1;for(let x=0;x<=W;x++){ctx.beginPath();ctx.moveTo(x*s,0);ctx.lineTo(x*s,600);ctx.stroke()}for(let y=0;y<=H;y++){ctx.beginPath();ctx.moveTo(0,y*s);ctx.lineTo(300,y*s);ctx.stroke()}for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(board[y][x])drawCell(board[y][x],x,y,s);
+if(active&&playing){let gy=active.y;while(!collide(active,0,gy-active.y+1))gy++;for(let[x,y]of cells(active)){drawCell(types.indexOf(active.type)+1,active.x+x,gy+y,s,true);drawCell(types.indexOf(active.type)+1,active.x+x,active.y+y,s)}}
+for(let p of particles){ctx.globalAlpha=Math.max(0,p.life/35);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4);ctx.globalAlpha=1}if(flash){ctx.fillStyle='rgba(80,240,255,'+(flash*.12)+')';ctx.fillRect(0,0,300,600);flash*=.84;if(flash<.02)flash=0}}
+function drawMini(c,p){c.clearRect(0,0,c.canvas.width,c.canvas.height);if(!p)return;let cc=colors[types.indexOf(p.type)+1],cs=16,arr=p.cells||shapes[p.type],minx=Math.min(...arr.map(v=>v[0])),maxx=Math.max(...arr.map(v=>v[0])),miny=Math.min(...arr.map(v=>v[1])),maxy=Math.max(...arr.map(v=>v[1])),ox=(c.canvas.width-(maxx-minx+1)*cs)/2,oy=(c.canvas.height-(maxy-miny+1)*cs)/2;for(let[x,y]of arr){c.fillStyle=cc;c.fillRect(ox+(x-minx)*cs+1,oy+(y-miny)*cs+1,cs-3,cs-3);c.fillStyle='#ffffff55';c.fillRect(ox+(x-minx)*cs+2,oy+(y-miny)*cs+2,cs-5,2)}}
+function drawQueue(){nextCtx.clearRect(0,0,120,260);queue.slice(0,5).forEach((p,i)=>{let arr=shapes[p.type],cc=colors[types.indexOf(p.type)+1],cs=15,minx=Math.min(...arr.map(v=>v[0])),maxx=Math.max(...arr.map(v=>v[0])),miny=Math.min(...arr.map(v=>v[1])),maxy=Math.max(...arr.map(v=>v[1])),ox=(120-(maxx-minx+1)*cs)/2,oy=i*51+(45-(maxy-miny+1)*cs)/2;for(let[x,y]of arr){nextCtx.fillStyle=cc;nextCtx.fillRect(ox+(x-minx)*cs+1,oy+(y-miny)*cs+1,cs-3,cs-3)}})}
+function updateUI(){for(let[id,val]of Object.entries({score:String(score).padStart(6,'0'),level:String(level).padStart(2,'0'),lines:String(lines).padStart(2,'0'),combo:combo>1?'×'+combo:'—',b2b:b2b>1?'×'+b2b:'—',clears,attack,best:bestCombo,apm:elapsed?Math.round(attack*60000/Math.max(1,elapsed)) :0}))document.getElementById(id).textContent=val;drawMini(holdCtx,held)}
+function loop(t){raf=requestAnimationFrame(loop);let dt=Math.min(50,t-last);last=t;if(playing&&!paused){elapsed=t-started;dropAcc+=dt;let interval=Math.max(75,850-(level-1)*65);if(dropAcc>=interval){dropAcc=0;if(!collide(active,0,1))active.y++;else lock()}if(keys.ArrowLeft||keys.ArrowRight){repeatAcc+=dt;if(repeatAcc>115){move(keys.ArrowLeft?-1:1);repeatAcc=75}}for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.life--}particles=particles.filter(p=>p.life>0);updateUI();document.querySelector('#time').textContent=new Date(elapsed).toISOString().slice(14,19)}render()}
+function beep(freq,dur,wave='sine'){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
+document.querySelector('#start').onclick=start;document.querySelector('#restart').onclick=start;document.querySelector('#pauseBtn').onclick=pause;document.querySelector('#soundBtn').onclick=()=>{sound=!sound;document.querySelector('#soundBtn').textContent='♫ SOUND '+(sound?'ON':'OFF');if(sound)beep(500,.08)};document.querySelector('#musicBtn').onclick=()=>{music=!music;document.querySelector('#musicBtn').textContent='♫ MUSIC: '+(music?'ON':'OFF');if(music){beep(220,.15);setTimeout(()=>beep(330,.15),180);setTimeout(()=>beep(440,.2),360)}};
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code))e.preventDefault();if(e.repeat&&e.code!=='ArrowLeft'&&e.code!=='ArrowRight')return;if(e.code==='ArrowLeft'||e.code==='ArrowRight'){keys[e.code]=true;move(e.code==='ArrowLeft'?-1:1)}else if(e.code==='ArrowUp'||e.code==='KeyX')rotate();else if(e.code==='KeyZ')rotate(-1);else if(e.code==='ArrowDown')down();else if(e.code==='Space')hardDrop();else if(e.code==='KeyC'||e.code==='ShiftLeft')hold();else if(e.code==='Escape'||e.code==='KeyP')pause()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='ArrowLeft'||e.code==='ArrowRight')repeatAcc=0});
+document.querySelectorAll('[data-act]').forEach(b=>{let act=b.dataset.act,run=()=>({left:()=>move(-1),right:()=>move(1),rotate,down,hard:hardDrop,hold}[act]||(()=>{}))();b.addEventListener('pointerdown',e=>{e.preventDefault();run();if(act==='left'||act==='right'){let d=act==='left'?-1:1;b._timer=setInterval(()=>move(d),110)}});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(b._timer)))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pause()});
+board=Array.from({length:H},()=>Array(W).fill(0));drawQueue();render();})();
+</script></body></html>
