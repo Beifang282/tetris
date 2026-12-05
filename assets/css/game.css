@@ -166,3 +166,14 @@ canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#1
   .panel.right .performance .stat{padding:5px 3px}
   .panel.left,.panel.right{max-height:none}
 }
+
+
+/* Sky-cloud atmosphere: soft edge clouds with a clear play area */
+.sky-art{
+  background:#b9e5f5 url('../images/sky-clouds.svg') center center / cover no-repeat;
+}
+.sky-art:before{display:none}
+.sky-art:after{display:none}
+@media(max-width:650px){
+  .sky-art{background-position:center center;background-size:auto 100%;background-repeat:no-repeat}
+}

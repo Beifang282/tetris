@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78c9ed"/><stop offset=".52" stop-color="#b9e5f5"/><stop offset="1" stop-color="#e5e8fb"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#eaf6ff" stop-opacity=".84"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+ <g id="puff" fill="url(#cloud)">
+  <ellipse cx="0" cy="22" rx="110" ry="34"/><circle cx="-54" cy="5" r="43"/><circle cx="-5" cy="-15" r="58"/><circle cx="52" cy="3" r="45"/>
+ </g>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<circle cx="1290" cy="180" r="105" fill="#fff4c9" opacity=".28"/>
+<g opacity=".24" filter="url(#soft)" fill="#fff"><ellipse cx="800" cy="450" rx="520" ry="220"/></g>
+<g opacity=".95">
+ <use href="#puff" transform="translate(105 120) scale(1.35)"/>
+ <use href="#puff" transform="translate(1460 105) scale(1.15)"/>
+ <use href="#puff" transform="translate(70 710) scale(1.65)"/>
+ <use href="#puff" transform="translate(1530 750) scale(1.55)"/>
+ <use href="#puff" transform="translate(420 970) scale(1.45)"/>
+ <use href="#puff" transform="translate(1160 980) scale(1.6)"/>
+</g>
+<g fill="#fff" opacity=".55">
+ <circle cx="280" cy="245" r="5"/><circle cx="1320" cy="320" r="4"/><circle cx="230" cy="540" r="4"/><circle cx="1400" cy="540" r="5"/>
+</g>
+<g fill="#fff1bd" opacity=".8"><path d="M330 180l7 16 17 7-17 7-7 16-7-16-17-7 17-7z"/><path d="M1260 450l5 12 13 5-13 5-5 12-5-12-13-5 13-5z"/></g>
+</svg>
