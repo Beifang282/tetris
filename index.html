@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>NEON ARENA — Block Battle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>NEON ARENA — Fresh Play</title>
 <style>
 :root{--cyan:#6af3ff;--pink:#ff72d2;--violet:#9b82ff;--blue:#5596ff;--bg:#09132e;--panel:#17295a;--line:#4968ad;--text:#f4f7ff;--muted:#a5b7df}
 *{box-sizing:border-box}
@@ -48,6 +48,81 @@ canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#0
 .mobile-only{display:none}
 @media(max-width:720px){body{padding:10px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px}.center{grid-column:2;grid-row:1/3}.left{grid-column:1;grid-row:1}.right{grid-column:1;grid-row:2}.panel{padding:10px;border-radius:10px}.stat{padding:5px 0}.stat strong{font-size:14px}.board-wrap{max-width:min(100%,300px)}.mobile-only{display:block}.controls{grid-template-columns:repeat(3,1fr)}header{margin-bottom:9px}.eyebrow{display:none}}
 @media(max-width:390px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.panel{padding:8px}.stat{font-size:11px}.stat strong{font-size:13px}}
+
+/* Fresh Play visual refresh — inspired by the supplied Flat Casual UI kit */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --cyan:#78c9ed;--pink:#f18e91;--violet:#9b91e8;--blue:#4e9fdb;
+ --bg:#e8f6ff;--panel:#f7fbff;--line:#acd8ee;--text:#194b7d;--muted:#6689a8;
+}
+html,body{font-family:'Nunito',system-ui,'Segoe UI',sans-serif}
+body{
+ background:
+  radial-gradient(ellipse at 8% 18%,#ffffff 0 5%,transparent 19%),
+  radial-gradient(ellipse at 92% 16%,#fff 0 4%,transparent 17%),
+  radial-gradient(ellipse at 16% 88%,#bcebd5 0 5%,transparent 20%),
+  radial-gradient(ellipse at 86% 90%,#d8d2ff 0 7%,transparent 23%),
+  linear-gradient(135deg,#78c9ed 0%,#b7e7f8 48%,#d9d4fb 100%);
+ color:var(--text);padding:22px;overflow-x:hidden;
+}
+body:before{
+ opacity:.65;
+ background:
+  radial-gradient(circle at 12% 30%,#ffffff80,transparent 19%),
+  radial-gradient(circle at 88% 72%,#ffffff70,transparent 22%),
+  radial-gradient(circle at 50% 0%,#ffffff55,transparent 35%);
+}
+.app{width:min(100%,1120px)}
+header{margin-bottom:18px}
+.brand{font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:.035em;font-size:clamp(24px,3.6vw,36px);color:#fff;text-shadow:0 2px 0 #4389c5,0 4px 12px #3279a755}
+.brand span{color:#fff;text-shadow:0 2px 0 #4389c5,0 4px 12px #3279a755}
+.eyebrow{color:#3977a9;font-size:10px;letter-spacing:.12em;font-weight:900}
+button{
+ color:#16558e;cursor:pointer;border:2px solid #9bcfeb;
+ background:linear-gradient(180deg,#ffffff 0%,#e7f5ff 100%);
+ border-radius:15px;padding:10px 15px;font-weight:900;
+ box-shadow:0 3px 0 #9bc7df,0 6px 14px #397fa522,inset 0 1px #fff;
+ transition:filter .15s,transform .15s;
+}
+button:hover{border-color:#70bde7;filter:brightness(1.03);transform:translateY(-1px)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #9bc7df}
+button.primary{color:#fff;background:linear-gradient(180deg,#69b9eb,#398fd2);border-color:#d8f2ff;box-shadow:0 4px 0 #2878b7,0 8px 18px #347fb533,inset 0 1px #ffffff99;letter-spacing:.04em}
+.panel{
+ color:#245b8c;background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(235,247,255,.96));
+ border:2px solid #a8d8ef;border-radius:20px;padding:16px;
+ box-shadow:0 12px 28px #367da733,inset 0 1px #fff;backdrop-filter:blur(8px);
+}
+.panel:before{height:5px;background:linear-gradient(90deg,#78c9ed,#9b91e8,#8dd7b0)}
+.panel h3{color:#377fb7;font-size:12px;letter-spacing:.09em;text-shadow:none;font-weight:900}
+.stat{border-bottom:1px solid #b6d9ed66;color:#5c86a8;padding:9px 0;font-weight:800}
+.stat strong{color:#16558e;font-size:18px;text-shadow:none;font-weight:900}
+.stat strong.cyan{color:#2588c8;text-shadow:none}
+.preview{background:linear-gradient(145deg,#174b7d,#245e91);border:2px solid #9bcfeb;border-radius:14px;box-shadow:inset 0 2px 12px #0b315566}
+.board-top{color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em}
+.live{color:#eafff2}
+.live:before{background:#8dd7b0;box-shadow:0 0 0 3px #8dd7b044}
+.board-wrap{border:3px solid #a6ddf5;border-radius:17px;box-shadow:0 0 0 4px #ffffff55,0 14px 34px #347ca944;background:#123e70}
+canvas#board{background:#153f73}
+.dialog{background:linear-gradient(155deg,#ffffff,#eaf6ff 70%,#f0edff);border:2px solid #a8d8ef;border-radius:22px;color:#1d5688;box-shadow:0 16px 42px #2f77a955,inset 0 1px #fff}
+.dialog h1{font-family:'Nunito',sans-serif;color:#277eb8;letter-spacing:.025em;text-shadow:0 2px 0 #c2e5f8}
+.dialog h1 em{color:#eea83e;text-shadow:0 2px 0 #f7d78a}
+.dialog p{color:#6386a4;font-weight:700}
+.key{border:1px solid #9cc9e2;color:#235b89;background:#e9f6ff}
+.notice{color:#fff;text-shadow:0 2px 0 #367bb2,0 0 12px #79c9ed}
+.controls button{border-radius:12px}
+.controls .drop{color:#fff;border-color:#f5c3c5;background:linear-gradient(180deg,#f3a0a2,#e77e89);box-shadow:0 3px 0 #cf6874}
+.controls .hold{color:#fff;border-color:#c9c4f3;background:linear-gradient(180deg,#aaa2ef,#8179d4);box-shadow:0 3px 0 #7168bd}
+.footer{color:#fff;font-weight:800;text-shadow:0 1px 3px #377ca766}
+#soundBtn,#pauseBtn{background:linear-gradient(180deg,#fff,#e9f6ff)}
+@media(max-width:720px){
+ body{padding:10px}
+ .panel{border-radius:15px;padding:10px}
+ .panel h3{margin-bottom:8px}
+ .stat{padding:6px 0}
+ .stat strong{font-size:14px}
+ .board-wrap{border-radius:13px}
+}
+
 </style><!-- Pages publish trigger: 2026-12-05 -->
 </head><body><main class="app">
 <header><div><div class="eyebrow">ARCADE SYSTEM / 001</div><div class="brand"><span>NEON</span> ARENA</div></div><div><button id="soundBtn" aria-label="切换音效">♫ SOUND ON</button> <button id="pauseBtn">Ⅱ</button></div></header>
