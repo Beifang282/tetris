@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/crisp_vfx/demo/vfx_gallery.gd" id="1"]
+
+[node name="VfxGallery" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 4000.0
+offset_bottom = 4000.0
+mouse_filter = 2
+color = Color(0.102, 0.11, 0.173, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 70.0
+text = "Crisp Juice VFX"
