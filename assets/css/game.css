@@ -72,3 +72,12 @@ canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#1
   .board-wrap{width:100%}
   .panel.left,.panel.right{max-height:none}
 }
+
+/* Compact left sidebar: keep only core game information */
+.panel.left .score-row{margin-bottom:10px}
+.panel.left .stat{padding:10px 9px}
+.panel.left .preview{margin-top:8px}
+@media(max-width:650px){
+ .panel.left .stat{padding:6px 4px}
+ .panel.left h3[style]{margin-top:9px!important}
+}
