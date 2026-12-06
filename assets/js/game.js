@@ -43,4 +43,4 @@ playSurface.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return
 playSurface.addEventListener('pointerup',e=>{if(!gesture)return;e.preventDefault();const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<18){rotate();}else if(ax>ay){const n=Math.max(1,Math.round(ax/34));for(let i=0;i<n;i++)move(dx>0?1:-1)}else if(dy>0){if(dy>95)hardDrop();else{const n=Math.max(1,Math.round(dy/34));for(let i=0;i<n;i++)down()}}gesture=null});
 playSurface.addEventListener('pointercancel',()=>gesture=null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pause()});
-board=Array.from({length:H},()=>Array(W).fill(0));UI.overlayFor('start');Renderer.drawQueue();Renderer.render();})();
+board=Array.from({length:H},()=>Array(W).fill(0));fillQueue();UI.overlayFor('start');Renderer.drawQueue();Renderer.render();})();
