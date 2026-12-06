@@ -405,13 +405,15 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 }
 
 
-/* Mobile portrait layout: stats at upper left, piece preview at upper right */
-@media (max-width:650px) and (orientation:portrait){
+/* Touch portrait layout: works even when mobile browsers request desktop sites */
+@media (pointer:coarse) and (orientation:portrait){
   .layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     grid-template-areas:
       "stats pieces"
       "play play";
     grid-template-rows:auto auto;
+    align-items:start;
   }
   .panel.left{
     grid-area:stats;
