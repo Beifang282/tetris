@@ -396,3 +396,10 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .panel{box-shadow:0 6px 16px #145b9422,inset 0 1px #ffffffcc}
   .center{box-shadow:0 8px 20px #155b8b18,inset 0 1px #ffffff88}
 }
+
+
+/* Fix mobile preview canvas being vertically capped and visually squeezed */
+@media(max-width:650px){
+ .panel.right .piece-card .preview{height:auto;min-height:0;aspect-ratio:1.65;padding:4px}
+ .panel.right .piece-card canvas{display:block;width:100%;max-width:220px;max-height:none;height:auto;aspect-ratio:8/5;margin:auto}
+}
