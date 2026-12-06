@@ -403,3 +403,29 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
  .panel.right .piece-card .preview{height:auto;min-height:0;aspect-ratio:1.65;padding:4px}
  .panel.right .piece-card canvas{display:block;width:100%;max-width:220px;max-height:none;height:auto;aspect-ratio:8/5;margin:auto}
 }
+
+
+/* Mobile portrait layout: stats at upper left, piece preview at upper right */
+@media (max-width:650px) and (orientation:portrait){
+  .layout{
+    grid-template-areas:
+      "stats pieces"
+      "play play";
+    grid-template-rows:auto auto;
+  }
+  .panel.left{
+    grid-area:stats;
+    grid-column:1;
+    grid-row:1;
+  }
+  .panel.right{
+    grid-area:pieces;
+    grid-column:2;
+    grid-row:1;
+  }
+  .center{
+    grid-area:play;
+    grid-column:1 / -1;
+    grid-row:2;
+  }
+}
