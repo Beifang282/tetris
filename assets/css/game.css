@@ -691,12 +691,19 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   }
   .layout>.score-row{
     grid-area:score;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
     width:100%;
     min-width:0;
+    min-height:36px;
     margin:0;
     padding:5px 12px;
     border-radius:15px;
+    font-size:11px;
+    line-height:1.1;
   }
+  .layout>.score-row strong{font-size:clamp(17px,4.6vw,22px)}
   .layout>.panel.left{grid-area:stats;grid-row:2}
   .layout>.panel.right{grid-area:pieces;grid-row:2}
   .layout>.center{grid-area:play;grid-row:3}
