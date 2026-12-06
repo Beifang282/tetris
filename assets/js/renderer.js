@@ -27,7 +27,9 @@ ctx.clearRect(0,0,300,600);ctx.drawImage(grid,0,0);
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(s.board[y][x])cell(s.board[y][x],x,y,30);
 if(s.active&&s.playing){
 let gy=s.active.y;while(!collide(s.active,0,gy-s.active.y+1))gy++;
-for(const[x,y]of cells(s.active)){cell(types.indexOf(s.active.type)+1,s.active.x+x,gy+y,30,true);cell(types.indexOf(s.active.type)+1,s.active.x+x,s.active.y+y+(s.fallProgress||0),30)}
+const progress=gy===s.active.y?0:Math.max(0,Math.min(1,s.fallProgress||0));
+const visualY=Math.min(gy,s.active.y+progress);
+for(const[x,y]of cells(s.active)){cell(types.indexOf(s.active.type)+1,s.active.x+x,gy+y,30,true);cell(types.indexOf(s.active.type)+1,s.active.x+x,visualY+y,30)}
 }
 for(const p of s.particles||[]){ctx.globalAlpha=Math.max(0,p.life/35);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4)}
 ctx.globalAlpha=1;
