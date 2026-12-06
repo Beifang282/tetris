@@ -678,3 +678,26 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .dialog{padding:15px 14px}
   .dialog button{min-height:40px}
 }
+
+
+/* Score strip spans the mobile HUD; restore the original left-panel flow on desktop */
+@media (pointer:coarse) and (orientation:portrait){
+  .layout{
+    grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-areas:
+      "score score"
+      "stats pieces"
+      "play play";
+  }
+  .layout>.score-row{
+    grid-area:score;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:5px 12px;
+    border-radius:15px;
+  }
+  .layout>.panel.left{grid-area:stats;grid-row:2}
+  .layout>.panel.right{grid-area:pieces;grid-row:2}
+  .layout>.center{grid-area:play;grid-row:3}
+}
