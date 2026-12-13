@@ -899,3 +899,73 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .dialog{width:min(100%,320px);max-height:100%;overflow-y:auto}
   .footer{display:none}
 }
+
+
+/* Final mobile portrait layout: viewport-budgeted playfield + dock outside matrix. */
+@media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
+  .app{height:100dvh;height:100svh;}
+  .layout{
+    grid-template-rows:30px minmax(76px,auto) minmax(0,1fr);
+    grid-template-areas:"score score" "stats pieces" "play play";
+    gap:4px;
+  }
+  .layout>.score-row{height:30px;min-height:30px;}
+  .layout>.panel.left,.layout>.panel.right{
+    max-height:112px;
+    align-self:start;
+  }
+  .layout>.center{
+    min-height:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:3px 4px 4px;
+  }
+  .layout>.center .board-head{flex:0 0 27px;height:27px;min-height:27px;}
+  .layout>.center .board-wrap{
+    flex:0 0 auto;
+    width:min(100%,max(150px,calc((100svh - 326px)/2)));
+    max-width:410px;
+    min-width:0;
+    height:auto;
+    aspect-ratio:1/2;
+    margin:4px auto 0;
+  }
+  .layout>.center canvas#board{width:100%;height:100%;aspect-ratio:auto;}
+  .layout>.center .controls{
+    position:relative;
+    inset:auto;
+    z-index:2;
+    flex:0 0 82px;
+    min-height:82px;
+    width:min(100%,410px);
+    margin:7px auto 0;
+    padding:5px 7px;
+    gap:7px;
+  }
+  .layout>.center .control-group.actions{
+    grid-template-columns:repeat(2,44px);
+    grid-template-rows:repeat(2,36px);
+    gap:4px;
+  }
+  .layout>.center .controls button{
+    width:44px;height:36px;min-width:44px;min-height:36px;
+    border-radius:11px;font-size:16px;
+  }
+  .layout>.center .controls button[data-act="left"],
+  .layout>.center .controls button[data-act="right"]{
+    width:48px;height:48px;min-width:48px;min-height:48px;font-size:21px;
+  }
+  .layout>.center .controls button[data-act="hard"]{font-size:9px;}
+  .layout>.center .overlay{z-index:12;}
+}
+@media (max-width:390px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait) and (max-height:700px){
+  .layout>.panel.left,.layout>.panel.right{max-height:96px;padding:4px;}
+  .layout>.center .board-wrap{width:min(100%,max(142px,calc((100svh - 300px)/2)));}
+  .layout>.center .controls{flex-basis:74px;min-height:74px;margin-top:5px;padding:4px;}
+  .layout>.center .control-group.actions{grid-template-columns:repeat(2,40px);grid-template-rows:repeat(2,32px);}
+  .layout>.center .controls button{width:40px;height:32px;min-width:40px;min-height:32px;font-size:14px;}
+  .layout>.center .controls button[data-act="left"],.layout>.center .controls button[data-act="right"]{width:44px;height:44px;min-width:44px;min-height:44px;font-size:19px;}
+}
