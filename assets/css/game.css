@@ -706,7 +706,7 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .control-group.actions{
     display:grid;
     grid-template-columns:repeat(2,48px);
-    grid-template-rows:repeat(2,36px);
+    grid-template-rows:repeat(2,42px);
     grid-template-areas:"rotate hard" "hold down";
     gap:5px;
   }
@@ -891,8 +891,8 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   }
   canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2}
   .controls{
-    flex:0 0 88px;
-    min-height:88px;
+    flex:0 0 108px;
+    min-height:108px;
     margin:8px auto 2px;
   }
   .overlay{z-index:12;align-items:center;justify-content:center;padding:12px}
