@@ -681,7 +681,8 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 
 
 
-/* Thumb-first mobile controls. Keep the touch layer above the start/pause overlay. */
+
+/* Mobile touch controls: keep thumb targets inside the playfield and reachable. */
 @media (max-width:650px), (pointer:coarse) and (orientation:landscape) and (max-height:520px){
   .board-wrap{container-type:inline-size;isolation:isolate}
   .controls{
@@ -704,9 +705,9 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
     border:1px solid #ffffffd9;border-radius:15px;
     background:rgba(226,245,255,.76);color:#155b91;
     box-shadow:0 2px 7px #061e3d66,inset 0 1px 0 #ffffffb8;
-    opacity:.9;font-size:clamp(16px,5cqw,21px);
-    line-height:1;font-weight:1000;touch-action:none;
-    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    opacity:.9;font-size:clamp(16px,5cqw,21px);line-height:1;
+    font-weight:1000;touch-action:none;-webkit-tap-highlight-color:transparent;
+    user-select:none;-webkit-user-select:none;
   }
   .controls button[data-act="left"],.controls button[data-act="right"]{
     width:clamp(40px,15cqw,48px);height:clamp(44px,16cqw,50px);
@@ -724,55 +725,79 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .overlay{z-index:8}
 }
 
-/* Preserve the compact, top-aligned presentation on touch-first portrait devices. */
+/* Compact top actions stay visible on phones; the decorative brand row stays hidden. */
 @media (pointer:coarse) and (orientation:portrait){
-  body{padding-top:env(safe-area-inset-top)}
-  header{flex-basis:0;height:0;min-height:0;margin:0;padding:0;overflow:hidden}
-  .layout{margin-top:0}
+  body{padding-top:max(4px,env(safe-area-inset-top))}
+  header{
+    flex:0 0 34px;height:34px;min-height:34px;
+    display:flex;align-items:center;justify-content:flex-end;
+    margin:0 0 4px;padding:0 2px;overflow:visible;
+  }
+  header .brand{display:none}
+  .header-actions{display:flex;align-items:center;gap:4px}
+  .header-actions button{
+    min-height:28px;padding:4px 7px;font-size:9px;line-height:1;
+    white-space:nowrap;box-shadow:0 2px 0 #8fc5df,0 3px 7px #276fa522;
+  }
+  #pauseBtn{display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:29px;padding:0;font-size:13px}
+  #soundBtn,#musicBtn{border-radius:999px}
 }
 
-/* One portrait layout shared by narrow phones and touch-first embedded browsers.
-   Score remains inside .panel.left, matching index.html's actual DOM structure. */
+/* Portrait HUD uses explicit rows: score, stats, then the playfield.
+   The score is moved here by game.js, so it must not fall into an implicit row. */
 @media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
+  .app{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
   .layout{
+    flex:1 1 auto;min-height:0;
+    display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr);
-    grid-template-areas:"stats pieces" "play play";
+    grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-areas:"score score" "stats pieces" "play play";
     gap:4px;align-content:stretch;align-items:stretch;
   }
-  .layout>.panel.left{grid-area:stats;grid-column:1;grid-row:1;max-height:120px}
-  .layout>.panel.right{grid-area:pieces;grid-column:2;grid-row:1;max-height:120px}
-  .layout>.center{
-    grid-area:play;grid-column:1/-1;grid-row:2;
-    min-width:0;min-height:0;padding:5px 5px 2px;
-    display:flex;flex-direction:column;align-items:center;
+  .layout>.score-row{
+    grid-area:score;grid-column:1/-1;grid-row:1;
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;min-width:0;min-height:30px;margin:0;padding:3px 10px;
+    border-radius:15px;font-size:10px;line-height:1;
   }
-  .panel.left .score-row{display:flex;margin:0 0 2px;padding:3px 6px;min-height:24px}
-  .panel.left .score-row strong{font-size:16px}
-  .panel.left>.stat{min-height:16px;padding:1px 2px;font-size:8px}
+  .layout>.score-row strong{font-size:clamp(16px,4.2vw,20px)}
+  .layout>.panel.left{grid-area:stats;grid-column:1;grid-row:2;max-height:120px}
+  .layout>.panel.right{grid-area:pieces;grid-column:2;grid-row:2;max-height:120px}
+  .panel.left,.panel.right{
+    min-width:0;min-height:0;padding:5px 6px;border-radius:15px;overflow:hidden;
+  }
+  .panel h3{max-width:100%;margin:0 0 3px;padding:3px 7px;font-size:9px;line-height:1.1}
+  .panel.left .score-row{display:none}
+  .panel.left>.stat{min-height:16px;padding:1px 2px;font-size:8px;line-height:1}
   .panel.left .stat-icon{width:15px;font-size:10px}
   .panel.left>.stat strong{font-size:11px}
-  .panel.left .performance{margin:2px 0 0;padding:2px 4px}
+  .panel.left .performance{margin:2px 0 0;padding:2px 4px;border-radius:10px}
   .panel.left .performance .stat{padding:1px;font-size:8px;line-height:1}
   .panel.left .performance .stat strong{font-size:11px}
-  .panel.right .piece-previews{margin:0;gap:3px}
-  .panel.right .piece-card{padding:2px}
-  .panel.right .piece-card h4{font-size:8px;margin-bottom:1px}
-  .panel.right .piece-card .preview{max-height:none;min-height:0}
-  .panel.right .piece-card canvas,#next,#hold{max-height:none!important}
+  .panel.right .piece-previews{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0}
+  .panel.right .piece-card{min-width:0;padding:2px;border-radius:9px}
+  .panel.right .piece-card h4{margin:0 0 1px;font-size:8px;line-height:1}
+  .panel.right .piece-card .preview{width:100%;height:auto!important;min-height:0;aspect-ratio:8/5;margin:0;padding:2px}
+  .panel.right .piece-card canvas,#next,#hold{display:block;width:100%;height:auto!important;max-height:none!important;aspect-ratio:8/5;object-fit:contain}
   .panel.right>h3[style],.panel.right .system-buttons{display:none!important}
+  .layout>.center{
+    grid-area:play;grid-column:1/-1;grid-row:3;
+    min-width:0;min-height:0;padding:4px 5px 2px;
+    display:flex;flex-direction:column;align-items:center;
+  }
   .board-head{
-    flex:0 0 30px;width:100%;max-width:330px;min-height:30px;
-    padding:4px 8px;border-radius:12px;font-size:9px;line-height:1;
+    flex:0 0 28px;width:100%;max-width:360px;min-height:28px;
+    padding:3px 8px;border-radius:12px;font-size:9px;line-height:1;
   }
   .board-wrap{
     flex:0 0 auto;
-    width:min(100%,max(168px,calc((100dvh - 320px)/2)));
-    max-width:340px;min-width:0;margin:3px auto 0;
+    width:min(100%,clamp(160px,calc((100dvh - 266px)/2),340px));
+    max-width:360px;min-width:0;margin:3px auto 0;
   }
   canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2}
-  .controls{bottom:max(8px,env(safe-area-inset-bottom));z-index:10}
-  /* Reserve a thumb-control strip below the dialog so it cannot cover the buttons. */
+  .controls{bottom:max(6px,env(safe-area-inset-bottom));z-index:10}
   .overlay{z-index:8;align-items:center;padding:10px 10px 76px}
   .dialog{max-height:calc(100% - 76px);overflow-y:auto;overscroll-behavior:contain}
+  .footer{display:none}
 }
