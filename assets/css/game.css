@@ -834,3 +834,38 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .panel.right .piece-card .preview{max-height:38px}
   .panel.right .piece-card canvas,#next,#hold{max-height:34px!important}
 }
+
+
+/* Self-audit correction: score remains inside the left panel in index.html.
+   Keep the two compact HUD panels above the expanded playfield on touch portrait. */
+@media (pointer:coarse) and (orientation:portrait){
+  .layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    grid-template-areas:"stats pieces" "play play";
+    gap:4px;
+    align-content:stretch;
+  }
+  .layout>.panel.left{grid-area:stats;grid-column:1;grid-row:1;max-height:120px;}
+  .layout>.panel.right{grid-area:pieces;grid-column:2;grid-row:1;max-height:120px;}
+  .layout>.center{grid-area:play;grid-column:1/-1;grid-row:2;min-height:0;}
+  .panel.left .score-row{display:flex;margin:0 0 2px;padding:3px 6px;min-height:24px;}
+  .panel.left .score-row strong{font-size:16px;}
+  .panel.left>.stat{min-height:16px;padding:1px 2px;font-size:8px;}
+  .panel.left .stat-icon{width:15px;font-size:10px;}
+  .panel.left>.stat strong{font-size:11px;}
+  .panel.left .performance{margin:2px 0 0;padding:2px 4px;}
+  .panel.left .performance .stat{padding:1px;font-size:8px;line-height:1;}
+  .panel.left .performance .stat strong{font-size:11px;}
+  .panel.right .piece-previews{margin:0;gap:3px;}
+  .panel.right .piece-card{padding:2px;}
+  .panel.right .piece-card h4{font-size:8px;margin-bottom:1px;}
+  .panel.right .piece-card .preview{max-height:none;min-height:0;}
+  .panel.right .piece-card canvas,#next,#hold{max-height:none!important;}
+  .board-wrap{
+    width:min(100%,max(192px,calc((100dvh - 205px)/2)));
+    max-width:340px;
+    min-width:min(100%,192px);
+    margin-top:3px;
+  }
+}
