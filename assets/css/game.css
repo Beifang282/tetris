@@ -708,3 +708,87 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .layout>.panel.right{grid-area:pieces;grid-row:2}
   .layout>.center{grid-area:play;grid-row:3}
 }
+
+
+/* Thumb-first floating controls: anchored to the playfield, not the page layout. */
+@media (max-width:650px), (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  .board-wrap{container-type:inline-size;isolation:isolate}
+  .controls{
+    position:absolute;
+    left:7px;
+    right:7px;
+    bottom:8px;
+    z-index:6;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:4px;
+    margin:0;
+    padding:0;
+    pointer-events:none;
+    touch-action:none;
+  }
+  .control-group{display:flex;align-items:flex-end;gap:4px;pointer-events:auto}
+  .control-group.actions{
+    display:grid;
+    grid-template-columns:repeat(2,clamp(40px,15cqw,48px));
+    grid-template-rows:repeat(2,clamp(42px,16cqw,48px));
+    grid-template-areas:"rotate hard" "hold down";
+    gap:4px;
+  }
+  .controls button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:clamp(40px,15cqw,48px);
+    height:clamp(42px,16cqw,48px);
+    min-width:40px;
+    min-height:42px;
+    padding:2px;
+    border:1px solid #ffffffd9;
+    border-radius:15px;
+    background:rgba(226,245,255,.76);
+    color:#155b91;
+    box-shadow:0 2px 7px #061e3d66,inset 0 1px 0 #ffffffb8;
+    opacity:.9;
+    font-size:clamp(16px,5cqw,21px);
+    line-height:1;
+    font-weight:1000;
+    touch-action:none;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .controls button[data-act="left"],.controls button[data-act="right"]{
+    width:clamp(40px,15cqw,48px);
+    height:clamp(44px,16cqw,50px);
+    border-radius:16px;
+    font-size:clamp(18px,5.5cqw,23px);
+  }
+  .controls button[data-act="rotate"]{grid-area:rotate}
+  .controls button[data-act="hard"]{
+    grid-area:hard;
+    background:rgba(48,139,202,.82);
+    color:#fff;
+    border-color:#d7f3ff;
+    font-size:clamp(9px,3.2cqw,12px);
+    letter-spacing:.02em;
+  }
+  .controls button[data-act="hold"]{
+    grid-area:hold;
+    font-size:clamp(12px,4cqw,16px);
+  }
+  .controls button[data-act="down"]{grid-area:down}
+  .controls button:active{
+    opacity:1;
+    transform:scale(.94);
+    box-shadow:0 1px 4px #061e3d66,inset 0 1px 0 #ffffffaa;
+  }
+  .controls button:focus-visible{outline:2px solid #ffdc65;outline-offset:2px}
+  .overlay{z-index:8}
+}
+@media (pointer:coarse) and (orientation:portrait){
+  .board-wrap{
+    width:min(100%,max(188px,calc((100dvh - 285px)/2)));
+  }
+}
