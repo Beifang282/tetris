@@ -792,3 +792,11 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
     width:min(100%,max(192px,calc((100dvh - 285px)/2)));
   }
 }
+
+
+/* Mobile portrait: remove the header band so the game HUD starts at the top edge. */
+@media (pointer:coarse) and (orientation:portrait){
+  body{padding-top:env(safe-area-inset-top);}
+  header{flex-basis:0;height:0;min-height:0;margin:0;padding:0;overflow:hidden;}
+  .layout{margin-top:0;}
+}
