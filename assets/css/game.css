@@ -746,6 +746,8 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 /* Portrait HUD uses explicit rows: score, stats, then the playfield.
    The score is moved here by game.js, so it must not fall into an implicit row. */
 @media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
+  html,body{height:100%;min-height:0;overflow:hidden}
+  body{height:100dvh;min-height:0;padding:max(4px,env(safe-area-inset-top)) 6px max(4px,env(safe-area-inset-bottom))}
   .app{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
   .layout{
     flex:1 1 auto;min-height:0;
