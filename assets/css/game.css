@@ -789,6 +789,6 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 }
 @media (pointer:coarse) and (orientation:portrait){
   .board-wrap{
-    width:min(100%,max(188px,calc((100dvh - 285px)/2)));
+    width:min(100%,max(192px,calc((100dvh - 285px)/2)));
   }
 }
