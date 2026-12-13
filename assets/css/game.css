@@ -726,7 +726,7 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 }
 
 /* Compact top actions stay visible on phones; the decorative brand row stays hidden. */
-@media (pointer:coarse) and (orientation:portrait){
+@media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
   body{padding-top:max(4px,env(safe-area-inset-top))}
   header{
     flex:0 0 34px;height:34px;min-height:34px;
