@@ -801,3 +801,34 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .dialog{max-height:calc(100% - 76px);overflow-y:auto;overscroll-behavior:contain}
   .footer{display:none}
 }
+
+
+/* Final portrait fit: expand the field into the center panel's available height.
+   Raise the pause/start modal above touch controls so pause remains visibly modal. */
+@media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
+  .layout>.center{align-items:stretch}
+  .board-wrap{
+    flex:1 1 0;
+    height:0;
+    width:auto;
+    aspect-ratio:1/2;
+    max-width:min(100%,410px);
+    min-height:0;
+    margin:3px auto 0;
+    overflow:hidden;
+  }
+  canvas#board{
+    width:auto;
+    height:100%;
+    max-width:100%;
+    aspect-ratio:1/2;
+  }
+  .overlay{
+    z-index:12;
+    padding:12px;
+    align-items:center;
+    justify-content:center;
+  }
+  .dialog{width:min(100%,320px);max-height:100%;overflow-y:auto}
+  .controls{z-index:10}
+}
