@@ -800,3 +800,37 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   header{flex-basis:0;height:0;min-height:0;margin:0;padding:0;overflow:hidden;}
   .layout{margin-top:0;}
 }
+
+
+/* Mobile portrait: prioritize a larger playfield, compact side HUD, no header row. */
+@media (pointer:coarse) and (orientation:portrait){
+  .layout{
+    grid-template-rows:minmax(0,auto) minmax(0,1fr);
+    grid-template-areas:"score score" "play play" "stats pieces";
+    gap:4px;
+  }
+  .layout>.score-row{min-height:30px;padding:3px 10px;font-size:10px}
+  .layout>.score-row strong{font-size:clamp(16px,4.2vw,20px)}
+  .layout>.center{grid-row:2;min-height:0;padding:3px 4px 1px}
+  .board-head{flex-basis:25px;min-height:25px;padding:3px 7px}
+  .board-wrap{
+    width:min(100%,calc((100dvh - 205px)/2));
+    max-width:340px;
+    margin-top:3px;
+  }
+  .controls{bottom:6px;left:6px;right:6px}
+  .layout>.panel.left,.layout>.panel.right{
+    grid-row:3;
+    max-height:100px;
+    padding:4px 6px;
+  }
+  .panel.left .score-row{display:none}
+  .panel.left>.stat{min-height:18px;padding:2px;font-size:8px}
+  .panel.left .performance{margin-top:2px;padding:2px 4px}
+  .panel.left .performance .stat{padding:2px;font-size:8px}
+  .panel.right .piece-previews{margin:0;gap:3px}
+  .panel.right .piece-card{padding:2px}
+  .panel.right .piece-card h4{font-size:8px;margin-bottom:1px}
+  .panel.right .piece-card .preview{max-height:38px}
+  .panel.right .piece-card canvas,#next,#hold{max-height:34px!important}
+}
