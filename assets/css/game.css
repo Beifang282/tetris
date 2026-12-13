@@ -682,86 +682,156 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
 
 
 
-/* Mobile touch controls: keep thumb targets inside the playfield and reachable. */
+/* Dedicated mobile control dock: keep all buttons outside the block matrix. */
 @media (max-width:650px), (pointer:coarse) and (orientation:landscape) and (max-height:520px){
-  .board-wrap{container-type:inline-size;isolation:isolate}
   .controls{
-    position:absolute;left:7px;right:7px;bottom:8px;z-index:10;
-    display:flex;align-items:flex-end;justify-content:space-between;
-    gap:4px;margin:0;padding:0;pointer-events:none;touch-action:none;
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:min(100%,410px);
+    min-height:88px;
+    margin:8px auto 2px;
+    padding:7px 9px;
+    border:1px solid #a8d9f1;
+    border-radius:18px;
+    background:linear-gradient(145deg,#e9f8ffef,#c8e9f8f5);
+    box-shadow:0 5px 14px #155b8b28,inset 0 1px 0 #ffffff;
+    pointer-events:auto;
+    touch-action:manipulation;
   }
-  .control-group{display:flex;align-items:flex-end;gap:4px;pointer-events:auto}
+  .control-group{display:flex;align-items:center;gap:7px}
   .control-group.actions{
     display:grid;
-    grid-template-columns:repeat(2,clamp(40px,15cqw,48px));
-    grid-template-rows:repeat(2,clamp(42px,16cqw,48px));
+    grid-template-columns:repeat(2,48px);
+    grid-template-rows:repeat(2,36px);
     grid-template-areas:"rotate hard" "hold down";
-    gap:4px;
+    gap:5px;
   }
   .controls button{
-    display:flex;align-items:center;justify-content:center;
-    width:clamp(40px,15cqw,48px);height:clamp(42px,16cqw,48px);
-    min-width:40px;min-height:42px;padding:2px;
-    border:1px solid #ffffffd9;border-radius:15px;
-    background:rgba(226,245,255,.76);color:#155b91;
-    box-shadow:0 2px 7px #061e3d66,inset 0 1px 0 #ffffffb8;
-    opacity:.9;font-size:clamp(16px,5cqw,21px);line-height:1;
-    font-weight:1000;touch-action:none;-webkit-tap-highlight-color:transparent;
-    user-select:none;-webkit-user-select:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:48px;
+    height:42px;
+    min-width:48px;
+    min-height:42px;
+    padding:2px;
+    border:1.5px solid #e6f7ff;
+    border-radius:13px;
+    background:linear-gradient(160deg,#438fba,#236c9d);
+    color:#fff;
+    box-shadow:0 3px 0 #174f78,0 4px 9px #164c702b,inset 0 1px 0 #ffffff55;
+    opacity:1;
+    font-size:clamp(17px,4.8cqw,21px);
+    line-height:1;
+    font-weight:1000;
+    text-shadow:0 1px 2px #174f78;
+    touch-action:none;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
   }
   .controls button[data-act="left"],.controls button[data-act="right"]{
-    width:clamp(40px,15cqw,48px);height:clamp(44px,16cqw,50px);
-    border-radius:16px;font-size:clamp(18px,5.5cqw,23px);
+    width:54px;
+    height:54px;
+    min-width:54px;
+    min-height:54px;
+    border-radius:16px;
+    font-size:23px;
   }
   .controls button[data-act="rotate"]{grid-area:rotate}
   .controls button[data-act="hard"]{
-    grid-area:hard;background:rgba(48,139,202,.82);color:#fff;
-    border-color:#d7f3ff;font-size:clamp(9px,3.2cqw,12px);letter-spacing:.02em;
+    grid-area:hard;
+    background:linear-gradient(160deg,#287fb4,#155b91);
+    color:#fff;
+    font-size:10px;
+    letter-spacing:.02em;
   }
-  .controls button[data-act="hold"]{grid-area:hold;font-size:clamp(12px,4cqw,16px)}
+  .controls button[data-act="hold"]{grid-area:hold;font-size:16px}
   .controls button[data-act="down"]{grid-area:down}
-  .controls button:active{opacity:1;transform:scale(.94);box-shadow:0 1px 4px #061e3d66,inset 0 1px 0 #ffffffaa}
-  .controls button:focus-visible{outline:2px solid #ffdc65;outline-offset:2px}
-  .overlay{z-index:8}
+  .controls button:active{
+    transform:translateY(2px);
+    box-shadow:0 1px 0 #174f78,inset 0 1px 0 #ffffff44;
+    filter:brightness(1.08);
+  }
+  .controls button:focus-visible{outline:3px solid #ffd95d;outline-offset:2px}
 }
 
-/* Compact top actions stay visible on phones; the decorative brand row stays hidden. */
+/* Compact top actions stay visible on phones; hide only the decorative brand. */
 @media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
   body{padding-top:max(4px,env(safe-area-inset-top))}
   header{
-    flex:0 0 34px;height:34px;min-height:34px;
-    display:flex;align-items:center;justify-content:flex-end;
-    margin:0 0 4px;padding:0 2px;overflow:visible;
+    flex:0 0 34px;
+    height:34px;
+    min-height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    margin:0 0 4px;
+    padding:0 2px;
+    overflow:visible;
   }
   header .brand{display:none}
   .header-actions{display:flex;align-items:center;gap:4px}
   .header-actions button{
-    min-height:28px;padding:4px 7px;font-size:9px;line-height:1;
-    white-space:nowrap;box-shadow:0 2px 0 #8fc5df,0 3px 7px #276fa522;
+    min-height:28px;
+    padding:4px 7px;
+    font-size:9px;
+    line-height:1;
+    white-space:nowrap;
+    box-shadow:0 2px 0 #8fc5df,0 3px 7px #276fa522;
   }
-  #pauseBtn{display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:29px;padding:0;font-size:13px}
+  #pauseBtn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    min-width:30px;
+    height:29px;
+    padding:0;
+    font-size:13px;
+  }
   #soundBtn,#musicBtn{border-radius:999px}
 }
 
-/* Portrait HUD uses explicit rows: score, stats, then the playfield.
-   The score is moved here by game.js, so it must not fall into an implicit row. */
+/* Fixed portrait HUD rows and a separate control dock below the board. */
 @media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
   html,body{height:100%;min-height:0;overflow:hidden}
-  body{height:100dvh;min-height:0;padding:max(4px,env(safe-area-inset-top)) 6px max(4px,env(safe-area-inset-bottom))}
+  body{
+    height:100dvh;
+    min-height:0;
+    padding:max(4px,env(safe-area-inset-top)) 6px max(4px,env(safe-area-inset-bottom));
+  }
   .app{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
   .layout{
-    flex:1 1 auto;min-height:0;
+    flex:1 1 auto;
+    min-height:0;
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     grid-template-rows:auto auto minmax(0,1fr);
     grid-template-areas:"score score" "stats pieces" "play play";
-    gap:4px;align-content:stretch;align-items:stretch;
+    gap:4px;
+    align-content:stretch;
+    align-items:stretch;
   }
   .layout>.score-row{
-    grid-area:score;grid-column:1/-1;grid-row:1;
-    display:flex;align-items:center;justify-content:space-between;
-    width:100%;min-width:0;min-height:30px;margin:0;padding:3px 10px;
-    border-radius:15px;font-size:10px;line-height:1;
+    grid-area:score;
+    grid-column:1/-1;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-width:0;
+    min-height:30px;
+    margin:0;
+    padding:3px 10px;
+    border-radius:15px;
+    font-size:10px;
+    line-height:1;
   }
   .layout>.score-row strong{font-size:clamp(16px,4.2vw,20px)}
   .layout>.panel.left{grid-area:stats;grid-column:1;grid-row:2;max-height:120px}
@@ -780,57 +850,52 @@ button:focus-visible{outline:3px solid #ffdb59;outline-offset:3px}
   .panel.right .piece-previews{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0}
   .panel.right .piece-card{min-width:0;padding:2px;border-radius:9px}
   .panel.right .piece-card h4{margin:0 0 1px;font-size:8px;line-height:1}
-  .panel.right .piece-card .preview{width:100%;height:auto!important;min-height:0;aspect-ratio:8/5;margin:0;padding:2px}
-  .panel.right .piece-card canvas,#next,#hold{display:block;width:100%;height:auto!important;max-height:none!important;aspect-ratio:8/5;object-fit:contain}
+  .panel.right .piece-card .preview{
+    width:100%;height:auto!important;min-height:0;aspect-ratio:8/5;
+    margin:0;padding:2px;
+  }
+  .panel.right .piece-card canvas,#next,#hold{
+    display:block;width:100%;height:auto!important;max-height:none!important;
+    aspect-ratio:8/5;object-fit:contain;
+  }
   .panel.right>h3[style],.panel.right .system-buttons{display:none!important}
   .layout>.center{
-    grid-area:play;grid-column:1/-1;grid-row:3;
-    min-width:0;min-height:0;padding:4px 5px 2px;
-    display:flex;flex-direction:column;align-items:center;
+    grid-area:play;
+    grid-column:1/-1;
+    grid-row:3;
+    min-width:0;
+    min-height:0;
+    padding:4px 5px 2px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
   }
   .board-head{
-    flex:0 0 28px;width:100%;max-width:360px;min-height:28px;
-    padding:3px 8px;border-radius:12px;font-size:9px;line-height:1;
+    flex:0 0 28px;
+    width:100%;
+    max-width:410px;
+    min-height:28px;
+    margin:0 auto;
+    padding:3px 8px;
+    border-radius:12px;
+    font-size:9px;
+    line-height:1;
   }
   .board-wrap{
     flex:0 0 auto;
-    width:min(100%,clamp(160px,calc((100dvh - 266px)/2),340px));
-    max-width:360px;min-width:0;margin:3px auto 0;
+    width:min(100%,clamp(160px,calc((100dvh - 390px)/2),410px));
+    max-width:410px;
+    min-width:0;
+    aspect-ratio:1/2;
+    margin:3px auto 0;
   }
   canvas#board{display:block;width:100%;height:auto;aspect-ratio:1/2}
-  .controls{bottom:max(6px,env(safe-area-inset-bottom));z-index:10}
-  .overlay{z-index:8;align-items:center;padding:10px 10px 76px}
-  .dialog{max-height:calc(100% - 76px);overflow-y:auto;overscroll-behavior:contain}
-  .footer{display:none}
-}
-
-
-/* Final portrait fit: expand the field into the center panel's available height.
-   Raise the pause/start modal above touch controls so pause remains visibly modal. */
-@media (max-width:650px) and (orientation:portrait), (pointer:coarse) and (orientation:portrait){
-  .layout>.center{align-items:stretch}
-  .board-wrap{
-    flex:1 1 0;
-    height:0;
-    width:auto;
-    aspect-ratio:1/2;
-    max-width:min(100%,410px);
-    min-height:0;
-    margin:3px auto 0;
-    overflow:hidden;
+  .controls{
+    flex:0 0 88px;
+    min-height:88px;
+    margin:8px auto 2px;
   }
-  canvas#board{
-    width:auto;
-    height:100%;
-    max-width:100%;
-    aspect-ratio:1/2;
-  }
-  .overlay{
-    z-index:12;
-    padding:12px;
-    align-items:center;
-    justify-content:center;
-  }
+  .overlay{z-index:12;align-items:center;justify-content:center;padding:12px}
   .dialog{width:min(100%,320px);max-height:100%;overflow-y:auto}
-  .controls{z-index:10}
+  .footer{display:none}
 }
